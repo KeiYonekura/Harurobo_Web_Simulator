@@ -1,0 +1,609 @@
+    <!-- 右側：Unity風ドッキング Inspector パネル -->
+    <aside id="inspectorPanel"
+      class="w-full lg:w-80 xl:w-96 bg-gray-900 text-gray-100 border-t lg:border-t-0 lg:border-l border-gray-700 flex flex-col shrink-0 shadow-2xl z-10 max-h-[85vh] lg:max-h-[calc(100vh-92px)]">
+
+      <!-- Inspector ウィンドウタイトルバー -->
+      <div class="bg-gray-800 border-b border-gray-700 px-3 py-2 flex items-center justify-between select-none">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-xs bg-slate-400 inline-block"></span>
+          <span class="text-xs font-bold tracking-wider uppercase text-gray-200">Inspector</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="toggleAllInspectorSectionsBtn" type="button" class="px-2 py-0.5 rounded bg-gray-700 hover:bg-gray-600 text-[10px] font-semibold text-gray-200 border border-gray-600 transition-colors" title="すべてのメニュー詳細を一括で開閉">
+            全開閉
+          </button>
+          <button id="closeInspectorBtn" type="button" class="text-gray-400 hover:text-white p-1 rounded hover:bg-gray-700 transition-colors" title="パネルを閉じる">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="inspectorTabs" class="inspector-tabs" aria-label="Inspector の表示分類">
+        <button type="button" id="inspectorTabRobot" data-inspector-tab="robot" aria-pressed="true">機体</button>
+        <button type="button" id="inspectorTabMechanism" data-inspector-tab="mechanism" aria-pressed="false">機構・操作</button>
+        <button type="button" id="inspectorTabField" data-inspector-tab="field" aria-pressed="false">競技・壁</button>
+      </div>
+      <!-- Inspector 本体スクロール領域 -->
+      <div class="p-3.5 overflow-y-auto inspector-scroll space-y-4 text-xs flex-1">
+
+        <!-- 0. 公式得点・ルール管理（関東春ロボコン2027 2.00準拠） -->
+        <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+            <span class="font-bold text-amber-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              公式ルール2.00 得点・勝敗管理
+            </span>
+            <span id="ruleModeTag" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-900/60 text-amber-200 border border-amber-700/70">2.8〜2.12準拠</span>
+          </div>
+
+          <!-- A〜D 配点一覧 & カスタマイズ -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <div>
+              <label class="block text-gray-400 text-[9.5px] mb-0.5">A:接触</label>
+              <input id="inpScoreA" type="number" min="0" max="100" step="1" value="5"
+                class="w-full bg-gray-900 border border-gray-600 rounded px-1.5 py-1 font-mono text-[11px] text-gray-100 focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-gray-400 text-[9.5px] mb-0.5">B:ｷｬﾝﾌﾟ</label>
+              <input id="inpScoreCamp" type="number" min="0" max="100" step="1" value="5"
+                class="w-full bg-gray-900 border border-gray-600 rounded px-1.5 py-1 font-mono text-[11px] text-gray-100 focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-gray-400 text-[9.5px] mb-0.5">C:HZ進入</label>
+              <input id="inpScoreHead" type="number" min="0" max="100" step="1" value="20"
+                class="w-full bg-gray-900 border border-gray-600 rounded px-1.5 py-1 font-mono text-[11px] text-gray-100 focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-gray-400 text-[9.5px] mb-0.5">D:HZ内球</label>
+              <input id="inpScoreFront" type="number" min="0" max="100" step="1" value="5"
+                class="w-full bg-gray-900 border border-gray-600 rounded px-1.5 py-1 font-mono text-[11px] text-gray-100 focus:border-amber-500 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- A(接触)フラグ・ファール回数・フロント搭載権コントロール -->
+          <div class="grid grid-cols-2 gap-2 bg-gray-900/90 border border-gray-700/80 rounded p-2 text-[10px]">
+            <!-- 赤チーム状態 -->
+            <div class="space-y-1.5 pr-1.5 border-r border-gray-700/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-red-400">RED 状態</span>
+                <label class="inline-flex items-center gap-1 cursor-pointer text-gray-300">
+                  <input id="chkRedTouched" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-red-500 focus:ring-0">
+                  <span>A接触</span>
+                </label>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-400">ﾌｧｰﾙ(相手+5)</span>
+                <div class="flex items-center gap-1">
+                  <button id="btnRedFoulMinus" type="button" class="w-4 h-4 rounded bg-gray-700 hover:bg-gray-600 text-white leading-none">-</button>
+                  <span id="lblRedFouls" class="font-mono font-bold text-rose-300 w-3 text-center">0</span>
+                  <button id="btnRedFoulPlus" type="button" class="w-4 h-4 rounded bg-rose-700 hover:bg-rose-600 text-white leading-none">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between font-mono text-[9.5px]">
+                <span class="text-gray-400">搭載権(2.7.2)</span>
+                <span id="lblRedFrontQuota" class="text-amber-300">0/0回</span>
+              </div>
+            </div>
+
+            <!-- 青チーム状態 -->
+            <div class="space-y-1.5 pl-0.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-blue-400">BLUE 状態</span>
+                <label class="inline-flex items-center gap-1 cursor-pointer text-gray-300">
+                  <input id="chkBlueTouched" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-blue-500 focus:ring-0">
+                  <span>A接触</span>
+                </label>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-400">ﾌｧｰﾙ(相手+5)</span>
+                <div class="flex items-center gap-1">
+                  <button id="btnBlueFoulMinus" type="button" class="w-4 h-4 rounded bg-gray-700 hover:bg-gray-600 text-white leading-none">-</button>
+                  <span id="lblBlueFouls" class="font-mono font-bold text-rose-300 w-3 text-center">0</span>
+                  <button id="btnBlueFoulPlus" type="button" class="w-4 h-4 rounded bg-rose-700 hover:bg-rose-600 text-white leading-none">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between font-mono text-[9.5px]">
+                <span class="text-gray-400">搭載権(2.7.2)</span>
+                <span id="lblBlueFrontQuota" class="text-amber-300">0/0回</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ヘッドゾーン得点方向設定 -->
+          <div>
+            <label class="block text-gray-400 text-[10px] mb-0.5">ヘッドゾーン得点ルール（公式2.8.1: 相手側HZ完全進入）</label>
+            <select id="inpHeadZoneRule" class="w-full bg-gray-900 border border-gray-600 rounded px-2 py-1 text-[11px] text-gray-100 focus:border-amber-500 focus:outline-none">
+              <option value="push_enemy">公式: 相手側HZ完全進入で得点（右=赤 / 左=青）</option>
+              <option value="pull_own">検証用: 自陣側HZ完全進入で得点（左=赤 / 右=青）</option>
+            </select>
+          </div>
+
+          <!-- ポゼッション達成条件モニター -->
+          <div id="possessionStatusBox" class="text-[10px] bg-gray-900/90 border border-gray-700/80 rounded p-2 space-y-1">
+            <!-- 動的更新 -->
+          </div>
+
+          <div id="basketStorageSummary" class="text-[10px] text-gray-300 bg-gray-900/70 border border-gray-700/80 rounded p-2 space-y-1 font-mono">
+            <!-- 動的に各バスケット収納数を表示 -->
+          </div>
+        </div>
+
+        <!-- 0b. フィールド木枠（壁）物理設定 -->
+        <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+            <span class="font-bold text-orange-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+              Field Walls (幅38mm木枠 物理衝突)
+            </span>
+            <span id="wallContactBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-gray-700 text-gray-300 font-mono">非接触</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-gray-200">
+              <input id="chkWallPhysics" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-orange-500 focus:ring-0" checked>
+              <span>壁衝突を物理反映</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-gray-200">
+              <input id="chkRobotCollision" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-orange-500 focus:ring-0" checked>
+              <span>ロボット間衝突</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-gray-400 text-[10px] mb-0.5">木枠表示スタイル</label>
+              <select id="inpWallStyle" class="w-full bg-gray-900 border border-gray-600 rounded px-1.5 py-1 text-[11px] text-gray-100 focus:border-orange-500 focus:outline-none">
+                <option value="wood">図面準拠 木枠カラー</option>
+                <option value="cad">白黒 CAD ライン</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>反発係数 e</span>
+                <span id="lblWallRestitution" class="font-mono text-orange-300">0.22</span>
+              </div>
+              <input id="inpWallRestitution" type="range" min="0" max="0.85" step="0.05" value="0.22"
+                class="w-full accent-orange-500 cursor-pointer mt-1">
+            </div>
+          </div>
+
+          <div class="text-[9.5px] text-gray-400 leading-snug">
+            外周4辺＋中央エンクロージャー3基（全7剛体）をOBB/円衝突判定で反映。接触時は壁面スライド＆衝撃ハイライト表示。
+          </div>
+        </div>
+
+        <!-- 1. ターゲット選択 & 新規ロボット出現（Spawn） -->
+        <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-gray-300 uppercase tracking-wide text-[11px]">Hierarchy / ロボット選択</span>
+            <span id="robotCountBadge" class="px-1.5 py-0.5 bg-gray-700 text-gray-300 rounded text-[10px] font-mono">2 台稼働中</span>
+          </div>
+
+          <div id="robotSelectorList" class="grid grid-cols-2 gap-1.5"></div>
+
+          <div class="pt-1.5 border-t border-gray-700/80 flex items-center gap-1.5">
+            <button id="spawnRedRobotBtn" type="button"
+              class="flex-1 py-1.5 px-2 rounded bg-red-600/90 hover:bg-red-600 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1">
+              <span>+ 赤機体</span>
+            </button>
+            <button id="spawnBlueRobotBtn" type="button"
+              class="flex-1 py-1.5 px-2 rounded bg-blue-600/90 hover:bg-blue-600 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1">
+              <span>+ 青機体</span>
+            </button>
+            <button id="deleteSelectedRobotBtn" type="button"
+              class="py-1.5 px-2 rounded bg-gray-700 hover:bg-rose-700 text-gray-200 hover:text-white font-semibold text-[11px] transition-colors"
+              title="選択中のロボットを削除">
+              削除
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 操作設定 & 収納/放出コントロール -->
+        <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+            <span class="font-bold text-sky-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              Controls (操作 & 収納/放出)
+            </span>
+            <span id="inspectorModeLabel" class="text-[10px] px-1.5 py-0.5 rounded bg-gray-700 text-gray-300">編集モード</span>
+          </div>
+
+          <!-- 操作モード設定 -->
+          <div class="bg-gray-900/90 border border-gray-700 rounded p-2 space-y-2">
+            <div class="text-[10px] space-y-1 text-gray-300 leading-relaxed">
+              <div><span class="text-emerald-400 font-bold">[操作時]</span> WASD移動・Q左/E右回転・<span class="text-rose-300 font-semibold">Spaceブレーキ</span>・<span class="text-cyan-300 font-semibold">左クリック収納</span>・<span class="text-purple-300 font-semibold">右クリック放出</span></div>
+              <div><span class="text-amber-300 font-bold">[円指定]</span> 数字キー <kbd class="px-1 bg-gray-800 border border-gray-600 rounded">1</kbd>〜<kbd class="px-1 bg-gray-800 border border-gray-600 rounded">9</kbd> 同時押しで保持円#N / 排出円#N を特定</div>
+              <div><span class="text-gray-400 font-bold">[編集時]</span> ドラッグ配置・<kbd class="px-1 bg-gray-800 border border-gray-600 rounded">R</kbd> キーで放出（Shift+Rで全放出）</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-gray-800">
+              <div>
+                <label class="block text-gray-400 text-[10px] mb-0.5">移動基準</label>
+                <select id="inpDriveMode" class="w-full bg-gray-800 border border-gray-600 rounded px-1.5 py-1 text-[11px] text-gray-100 focus:border-sky-500 focus:outline-none">
+                  <option value="field">フィールド基準 (上下左右)</option>
+                  <option value="robot">機体基準 (前後/平行)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-400 text-[10px] mb-0.5">速度上限 (mm/s)</label>
+                <input id="inpDriveSpeed" type="number" min="200" max="5000" step="50" value="1800"
+                  class="w-full bg-gray-800 border border-gray-600 rounded px-1.5 py-1 font-mono text-[11px] text-gray-100 focus:border-sky-500 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>回転速度 (deg/s)</span>
+                <span id="lblRotSpeed" class="font-mono text-amber-300">150 °/s</span>
+              </div>
+              <input id="inpRotSpeed" type="range" min="30" max="360" step="10" value="150"
+                class="w-full accent-amber-500 cursor-pointer">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-300">
+            <label>サプライ取得時間 (秒)<input id="inpPickupSec" type="number" min="0" max="30" step="0.05" value="0.2" class="w-full bg-gray-800 border border-gray-600 rounded px-1 py-1 text-gray-100"></label>
+            <label>サプライ排出時間 (秒)<input id="inpReleaseSec" type="number" min="0" max="30" step="0.05" value="0.2" class="w-full bg-gray-800 border border-gray-600 rounded px-1 py-1 text-gray-100"></label>
+          </div>
+          <!-- クイック 収納 / 放出 実行ボタン -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btnQuickHold" type="button"
+              class="py-1.5 px-2 rounded bg-cyan-600/90 hover:bg-cyan-500 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1">
+              <span>収納</span>
+              <kbd id="btnHoldKeyBadge" class="px-1 py-0.2 bg-cyan-900/70 rounded text-[10px]">H</kbd>
+            </button>
+            <button id="btnQuickRelease" type="button"
+              class="py-1.5 px-2 rounded bg-purple-600/90 hover:bg-purple-500 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1">
+              <span>放出</span>
+              <kbd class="px-1 py-0.2 bg-purple-900/70 rounded text-[10px]">R</kbd>
+            </button>
+            <button id="btnQuickReleaseAll" type="button"
+              class="py-1.5 px-2 rounded bg-fuchsia-700/90 hover:bg-fuchsia-600 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1"
+              title="保持中の全サプライを放出">
+              <span>全放出</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnToggleCarryFront" type="button"
+              class="py-1.5 px-2 rounded bg-amber-600/90 hover:bg-amber-500 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1"
+              title="近くのフロントを搭載して運搬 / 設置する (Fキー)">
+              <span id="btnToggleCarryFrontText">フロント搭載</span>
+              <kbd class="px-1 py-0.2 bg-amber-900/70 rounded text-[10px]">F</kbd>
+            </button>
+            <button id="btnInspectorRetry" type="button"
+              class="py-1.5 px-2 rounded bg-rose-700/90 hover:bg-rose-600 text-white font-semibold text-[11px] transition-colors flex items-center justify-center gap-1"
+              title="選択ロボットをスタートゾーンへリトライ">
+              <span>リトライ実行</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 選択中ロボットのプロパティ編集エリア -->
+        <div id="robotInspectorFields" class="space-y-3.5">
+
+          <!-- コンポーネント1: Identity -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-indigo-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                Robot Identity
+              </span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="inpRobotVisible" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-indigo-500 focus:ring-0" checked>
+                <span class="text-gray-300 text-[11px]">表示 (Active)</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 items-center gap-2">
+              <label for="inpRobotName" class="text-gray-400">機体名</label>
+              <input id="inpRobotName" type="text"
+                class="col-span-2 bg-gray-900 border border-gray-600 rounded px-2 py-1 text-gray-100 focus:border-indigo-500 focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-3 items-center gap-2">
+              <label for="inpRobotTeam" class="text-gray-400">所属カラー</label>
+              <select id="inpRobotTeam"
+                class="col-span-2 bg-gray-900 border border-gray-600 rounded px-2 py-1 text-gray-100 focus:border-indigo-500 focus:outline-none">
+                <option value="red">赤チーム (Red)</option>
+                <option value="blue">青チーム (Blue)</option>
+                <option value="emerald">緑カスタム (Green)</option>
+                <option value="amber">黄カスタム (Yellow)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- コンポーネント2: Transform -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-emerald-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Transform (フィールド実寸)
+              </span>
+              <button id="btnReturnStartZone" type="button"
+                class="text-[10px] px-2 py-0.5 rounded bg-gray-700 hover:bg-gray-600 text-emerald-300 transition-colors">
+                スタートゾーンへ戻す
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-gray-400 text-[10px] mb-0.5">Position X (mm)</label>
+                <input id="inpRobotX" type="number" step="10"
+                  class="w-full bg-gray-900 border border-gray-600 rounded px-2 py-1 font-mono text-gray-100 focus:border-emerald-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-gray-400 text-[10px] mb-0.5">Position Y (mm)</label>
+                <input id="inpRobotY" type="number" step="10"
+                  class="w-full bg-gray-900 border border-gray-600 rounded px-2 py-1 font-mono text-gray-100 focus:border-emerald-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>Rotation 旋回角度 (°)</span>
+                <span id="lblRobotAngle" class="font-mono text-emerald-300">0°</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpRobotAngleRange" type="range" min="-180" max="180" step="5" value="0"
+                  class="flex-1 accent-emerald-500 cursor-pointer">
+                <input id="inpRobotAngle" type="number" min="-360" max="360" step="5" value="0"
+                  class="w-16 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5 font-mono text-right text-gray-100 focus:border-emerald-500 focus:outline-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- コンポーネント2b: Physics & Dynamics (力学・慣性パラメータ) -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-rose-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                Physics & Inertia (力学・慣性)
+              </span>
+              <span id="massRuleBadge" class="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-emerald-900/80 text-emerald-300 border border-emerald-700">
+                20kg以下 適合
+              </span>
+            </div>
+
+            <!-- リアルタイム運動テレメトリ -->
+            <div class="grid grid-cols-3 gap-1.5 bg-gray-900/90 border border-gray-700/80 rounded p-2 font-mono text-[10px] text-center">
+              <div>
+                <div class="text-gray-400 text-[9px] font-sans">現在速度</div>
+                <div id="teleSpeed" class="text-emerald-300 font-bold">0 mm/s</div>
+              </div>
+              <div class="border-x border-gray-700/80">
+                <div class="text-gray-400 text-[9px] font-sans">角速度 ω</div>
+                <div id="teleOmega" class="text-amber-300 font-bold">0 °/s</div>
+              </div>
+              <div>
+                <div class="text-gray-400 text-[9px] font-sans">運動状態</div>
+                <div id="teleState" class="text-gray-300 font-bold font-sans">停止</div>
+              </div>
+            </div>
+
+            <!-- 速度上限 -->
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>速度上限 Max Speed (mm/s)</span>
+                <span id="lblPhysMaxSpeed" class="font-mono text-rose-300">1800 mm/s</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpPhysMaxSpeedRange" type="range" min="200" max="5000" step="50" value="1800"
+                  class="flex-1 accent-rose-500 cursor-pointer">
+                <input id="inpPhysMaxSpeed" type="number" min="200" max="6000" step="50" value="1800"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5 font-mono text-right text-gray-100 focus:border-rose-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- 加速度上限 -->
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>加速度上限 Max Accel (mm/s²)</span>
+                <span id="lblPhysMaxAccel" class="font-mono text-rose-300">3000 mm/s²</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpPhysMaxAccelRange" type="range" min="200" max="15000" step="100" value="3000"
+                  class="flex-1 accent-rose-500 cursor-pointer">
+                <input id="inpPhysMaxAccel" type="number" min="200" max="20000" step="100" value="3000"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5 font-mono text-right text-gray-100 focus:border-rose-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- ブレーキの利き -->
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>ブレーキの利き Brake (mm/s²)</span>
+                <span id="lblPhysBrake" class="font-mono text-orange-300">5000 mm/s²</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpPhysBrakeRange" type="range" min="500" max="20000" step="100" value="5000"
+                  class="flex-1 accent-orange-500 cursor-pointer">
+                <input id="inpPhysBrake" type="number" min="200" max="30000" step="100" value="5000"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5 font-mono text-right text-gray-100 focus:border-orange-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- 摩擦の度合い -->
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>摩擦の度合い Friction (μ)</span>
+                <span id="lblPhysFriction" class="font-mono text-sky-300">0.60</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpPhysFrictionRange" type="range" min="0.00" max="2.00" step="0.05" value="0.60"
+                  class="flex-1 accent-sky-500 cursor-pointer">
+                <input id="inpPhysFriction" type="number" min="0.00" max="3.00" step="0.05" value="0.60"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5 font-mono text-right text-gray-100 focus:border-sky-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- 質量 -->
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>質量 Mass (kg) <span class="text-gray-500">上限: 20kg</span></span>
+                <span id="lblPhysMass" class="font-mono text-emerald-300">12.0 kg</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpPhysMassRange" type="range" min="1.0" max="30.0" step="0.5" value="12.0"
+                  class="flex-1 accent-emerald-500 cursor-pointer">
+                <input id="inpPhysMass" type="number" min="0.5" max="50.0" step="0.5" value="12.0"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-1.5 py-0.5 font-mono text-right text-gray-100 focus:border-emerald-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- 物理プリセット -->
+            <div class="pt-1 border-t border-gray-700/80">
+              <span class="block text-gray-400 text-[10px] mb-1">力学プリセット:</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-phys-preset="2400,5000,7000,0.75,8.0" class="preset-phys-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200">
+                  軽量・俊敏 (8kg)
+                </button>
+                <button type="button" data-phys-preset="1800,3000,5000,0.60,12.0" class="preset-phys-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200">
+                  標準バランス (12kg)
+                </button>
+                <button type="button" data-phys-preset="1400,2000,3500,0.45,18.0" class="preset-phys-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200">
+                  重量・高慣性 (18kg)
+                </button>
+                <button type="button" data-phys-preset="2200,3500,4000,0.18,12.0" class="preset-phys-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200">
+                  低摩擦ドリフト
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- コンポーネント3: Supply Holders -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-cyan-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Supply Holders (保持円: 1〜9対応)
+              </span>
+              <button id="btnAddHolder" type="button"
+                class="text-[10px] px-2 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-semibold transition-colors">
+                + 保持円を追加
+              </button>
+            </div>
+            <div id="supplyHoldersList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- コンポーネント4: Supply Releasers -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-purple-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Supply Releasers (排出円: 1〜9対応)
+              </span>
+              <button id="btnAddReleaser" type="button"
+                class="text-[10px] px-2 py-0.5 rounded bg-gray-700 hover:bg-gray-600 text-gray-100 border border-gray-600 font-semibold transition-colors">
+                + 排出円を追加
+              </button>
+            </div>
+            <div id="supplyReleasersList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- コンポーネント4b: Front Holders (フロント搭載・設置設定) -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                Front Holders (フロント保持円: 搭載/設置)
+              </span>
+              <button id="btnAddFrontHolder" type="button"
+                class="text-[10px] px-2 py-0.5 rounded bg-gray-700 hover:bg-gray-600 text-gray-100 border border-gray-600 font-semibold transition-colors">
+                + フロント円を追加
+              </button>
+            </div>
+            <div id="frontHoldersList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- コンポーネント5: Dimensions & Chassis -->
+          <div class="bg-gray-800/80 border border-gray-700 rounded-lg p-3 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-1.5">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                Dimensions & Mechanism (mm)
+              </span>
+              <span id="startZoneFitBadge" class="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-emerald-900/80 text-emerald-300 border border-emerald-700">
+                700×700 適合
+              </span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>機体全幅 Width (左右方向 mm)</span>
+                <span class="text-gray-500">基準: 600〜700</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpRobotWidthRange" type="range" min="200" max="1200" step="10" value="650"
+                  class="flex-1 accent-amber-500 cursor-pointer">
+                <input id="inpRobotWidth" type="number" min="150" max="1500" step="10" value="650"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-2 py-0.5 font-mono text-right text-gray-100 focus:border-amber-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>機体全長 Length (前後方向 mm)</span>
+                <span class="text-gray-500">基準: 600〜700</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpRobotLengthRange" type="range" min="200" max="1200" step="10" value="650"
+                  class="flex-1 accent-amber-500 cursor-pointer">
+                <input id="inpRobotLength" type="number" min="150" max="1500" step="10" value="650"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-2 py-0.5 font-mono text-right text-gray-100 focus:border-amber-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-gray-400 text-[10px] mb-0.5">
+                <span>前方展開アーム長 Reach (mm)</span>
+                <span id="lblArmReach" class="font-mono text-amber-300">0 mm</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inpArmReachRange" type="range" min="0" max="800" step="10" value="0"
+                  class="flex-1 accent-amber-500 cursor-pointer">
+                <input id="inpArmReach" type="number" min="0" max="1000" step="10" value="0"
+                  class="w-20 bg-gray-900 border border-gray-600 rounded px-2 py-0.5 font-mono text-right text-gray-100 focus:border-amber-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 items-center gap-2 pt-1">
+              <label for="inpRobotShape" class="text-gray-400">シャシー形状</label>
+              <select id="inpRobotShape"
+                class="col-span-2 bg-gray-900 border border-gray-600 rounded px-2 py-1 text-gray-100 focus:border-amber-500 focus:outline-none">
+                <option value="rect">角型（4隅45°オムニ配置）</option>
+                <option value="round">円筒型（全方位シャシー）</option>
+                <option value="u_fork">U字フォーク型（回収機構付き）</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-gray-700/80">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-gray-300">
+                <input id="inpShowRobotDims" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-0" checked>
+                <span>寸法表記を表示</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-gray-300">
+                <input id="inpShowTurnCircle" type="checkbox" class="rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-0">
+                <span>旋回半径ガイド（選択・編集時）</span>
+              </label>
+            </div>
+
+            <div class="pt-1">
+              <span class="block text-gray-400 text-[10px] mb-1">サイズプリセット:</span>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-preset="550,550,0" class="preset-size-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200 font-mono">
+                  550×550
+                </button>
+                <button type="button" data-preset="650,650,0" class="preset-size-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200 font-mono">
+                  650×650
+                </button>
+                <button type="button" data-preset="680,680,250" class="preset-size-btn py-1 px-1.5 bg-gray-700 hover:bg-gray-600 rounded text-[10px] text-gray-200 font-mono">
+                  680+アーム
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </aside>
+

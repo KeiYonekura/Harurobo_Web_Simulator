@@ -1,0 +1,188 @@
+  <!-- フローティング・ケース検討ウィンドウ（複数作戦スナップショット・横並び比較・場合分けシミュレータ） -->
+  <div id="scenarioWindow" class="hidden fixed top-20 left-6 z-40 w-[680px] max-w-[95vw] max-h-[82vh] bg-white rounded-xl shadow-2xl border border-gray-300 flex flex-col overflow-hidden">
+    <!-- タイトルバー（ドラッグハンドル） -->
+    <div id="scenarioWindowHeader" class="bg-gray-900 text-white px-3.5 py-2.5 flex items-center justify-between cursor-move select-none">
+      <div class="flex items-center gap-2 min-w-0">
+        <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+        </svg>
+        <h2 class="text-xs sm:text-sm font-bold tracking-wide truncate">ケース検討・場合分けシミュレータ</h2>
+        <span id="scenarioWindowCount" class="px-2 py-0.5 rounded-full bg-violet-600 text-[10px] font-mono shrink-0">0 件</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="minimizeScenarioWindowBtn" type="button" class="text-gray-400 hover:text-white p-1 rounded hover:bg-gray-700 transition-colors" title="折りたたむ / 展開">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+          </svg>
+        </button>
+        <button id="closeScenarioWindowBtn" type="button" class="text-gray-400 hover:text-white p-1 rounded hover:bg-gray-700 transition-colors" title="ウィンドウを閉じる">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 本体（折りたたみ対象） -->
+    <div id="scenarioWindowBody" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+      <!-- タブ切替バー -->
+      <div class="flex items-center border-b border-gray-200 bg-gray-100 px-3 pt-2 gap-1 text-xs font-bold">
+        <button type="button" data-sc-tab="list" class="sc-tab-btn px-3 py-1.5 rounded-t-lg bg-white text-violet-800 border-t border-x border-gray-200 -mb-px">
+          1. 保存ケース一覧・切替
+        </button>
+        <button type="button" data-sc-tab="compare" class="sc-tab-btn px-3 py-1.5 rounded-t-lg text-gray-600 hover:text-gray-900">
+          2. 全ケース比較表
+        </button>
+        <button type="button" data-sc-tab="whatif" class="sc-tab-btn px-3 py-1.5 rounded-t-lg text-gray-600 hover:text-gray-900">
+          3. 場合分け試算 & 盤面再現
+        </button>
+      </div>
+
+      <!-- タブ1: ケース一覧・保存 -->
+      <div id="scTabList" class="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div class="p-3 bg-violet-50/60 border-b border-gray-200 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="inpScenarioName" type="text" placeholder="ケース名（例: 赤・第1&第2フロント速攻プラン）"
+              class="flex-1 min-w-[200px] bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900 focus:border-violet-500 focus:outline-none">
+            <button id="btnSaveCurrentScenario" type="button"
+              class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm active:scale-95 transition-all">
+              + 現在盤面をケース保存
+            </button>
+          </div>
+          <input id="inpScenarioNote" type="text" placeholder="メモ・前提条件（任意：例 質量12kg、相手青はキャンプ優先想定など）"
+            class="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1 text-xs text-gray-700 focus:border-violet-500 focus:outline-none">
+        </div>
+        <div id="scenarioListContainer" class="flex-1 overflow-y-auto scenario-scroll p-3 space-y-2 bg-white min-h-[220px] max-h-[420px]">
+          <!-- 動的生成 -->
+        </div>
+      </div>
+
+      <!-- タブ2: 全ケース比較表 -->
+      <div id="scTabCompare" class="hidden flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div class="px-3 py-2 bg-gray-50 border-b border-gray-200 flex items-center justify-between gap-2 text-xs">
+          <span class="text-gray-600">保存済みの全ケースを公式ルール2.8/2.12の得点内訳で横並び比較します。</span>
+          <button id="btnExportScenariosCsv" type="button"
+            class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
+            比較表CSV出力
+          </button>
+        </div>
+        <div class="flex-1 overflow-auto scenario-scroll p-3 max-h-[450px]">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-gray-900 text-white">
+                <th class="p-2 border border-gray-700">ケース名</th>
+                <th class="p-2 border border-gray-700 text-center text-red-300">RED計 (A/B/C/D/F)</th>
+                <th class="p-2 border border-gray-700 text-center text-blue-300">BLUE計 (A/B/C/D/F)</th>
+                <th class="p-2 border border-gray-700 text-center">勝敗判定(2.12)</th>
+                <th class="p-2 border border-gray-700">赤機体スペック</th>
+                <th class="p-2 border border-gray-700 text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioCompareTbody">
+              <!-- 動的生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- タブ3: 場合分けシミュレータ (What-If) -->
+      <div id="scTabWhatif" class="hidden flex-1 overflow-y-auto scenario-scroll p-3.5 space-y-3 bg-white max-h-[480px]">
+        <div class="text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+          各条件（フロント進入数・サプライ投入数・ファール数など）を変えて得点と勝敗（タイブレーク2.12・ポゼッション2.9）を即座に試算し、そのままフィールド盤面に自動再現できます。
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <!-- RED 条件 -->
+          <div class="border border-red-200 bg-red-50/40 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-red-200 pb-1">
+              <span class="font-extrabold text-red-700">RED TEAM 想定条件</span>
+              <span id="wiRedTotalBadge" class="font-mono font-extrabold text-sm text-red-700">0 pt</span>
+            </div>
+            <label class="flex items-center justify-between">
+              <span>A. サプライ接触あり (+5)</span>
+              <input id="wiRedA" type="checkbox" class="rounded text-red-600" checked>
+            </label>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>B. キャンプ収納数 (1個以上で+5)</span><span id="wiRedBVal" class="font-mono font-bold">2個</span></div>
+              <input id="wiRedB" type="range" min="0" max="15" value="2" class="w-full accent-red-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>C. 相手HZ進入フロント数 (+20/個)</span><span id="wiRedCVal" class="font-mono font-bold">2個</span></div>
+              <input id="wiRedC" type="range" min="0" max="4" value="2" class="w-full accent-red-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>D. HZ内フロント収納サプライ (+5/個)</span><span id="wiRedDVal" class="font-mono font-bold">4個</span></div>
+              <input id="wiRedD" type="range" min="0" max="15" value="4" class="w-full accent-red-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>赤チームのファール回数 (青へ+5)</span><span id="wiRedFoulVal" class="font-mono font-bold">0回</span></div>
+              <input id="wiRedFoul" type="range" min="0" max="10" value="0" class="w-full accent-rose-600">
+            </div>
+            <label class="flex items-center justify-between text-[11px]">
+              <span>全4フロントに球あり＆自ロボHZ外</span>
+              <input id="wiRedOutHz" type="checkbox" class="rounded text-red-600" checked>
+            </label>
+          </div>
+
+          <!-- BLUE 条件 -->
+          <div class="border border-blue-200 bg-blue-50/40 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-blue-200 pb-1">
+              <span class="font-extrabold text-blue-700">BLUE TEAM 想定条件</span>
+              <span id="wiBlueTotalBadge" class="font-mono font-extrabold text-sm text-blue-700">0 pt</span>
+            </div>
+            <label class="flex items-center justify-between">
+              <span>A. サプライ接触あり (+5)</span>
+              <input id="wiBlueA" type="checkbox" class="rounded text-blue-600" checked>
+            </label>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>B. キャンプ収納数 (1個以上で+5)</span><span id="wiBlueBVal" class="font-mono font-bold">2個</span></div>
+              <input id="wiBlueB" type="range" min="0" max="15" value="2" class="w-full accent-blue-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>C. 相手HZ進入フロント数 (+20/個)</span><span id="wiBlueCVal" class="font-mono font-bold">1個</span></div>
+              <input id="wiBlueC" type="range" min="0" max="4" value="1" class="w-full accent-blue-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>D. HZ内フロント収納サプライ (+5/個)</span><span id="wiBlueDVal" class="font-mono font-bold">3個</span></div>
+              <input id="wiBlueD" type="range" min="0" max="15" value="3" class="w-full accent-blue-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>青チームのファール回数 (赤へ+5)</span><span id="wiBlueFoulVal" class="font-mono font-bold">0回</span></div>
+              <input id="wiBlueFoul" type="range" min="0" max="10" value="0" class="w-full accent-rose-600">
+            </div>
+            <label class="flex items-center justify-between text-[11px]">
+              <span>全4フロントに球あり＆自ロボHZ外</span>
+              <input id="wiBlueOutHz" type="checkbox" class="rounded text-blue-600" checked>
+            </label>
+          </div>
+        </div>
+
+        <!-- 試算結果バー -->
+        <div id="wiResultSummary" class="bg-gray-900 text-white rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <!-- 動的生成 -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <input id="inpWhatifSaveName" type="text" placeholder="試算ケース名（任意）"
+            class="flex-1 min-w-[160px] bg-gray-50 border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs focus:border-violet-500 focus:outline-none">
+          <button id="btnApplyWhatifToBoard" type="button"
+            class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-gray-950 font-extrabold text-xs shadow-sm active:scale-95 transition-all">
+            この条件を盤面に自動再現
+          </button>
+          <button id="btnSaveWhatifAsCase" type="button"
+            class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm active:scale-95 transition-all">
+            再現してケース保存
+          </button>
+        </div>
+      </div>
+
+      <!-- フッター -->
+      <div class="px-3.5 py-2 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span class="text-gray-500">※全ケースはブラウザ自動保存＋ヘッダー「保存(.html)」でそのまま開けるプロジェクトファイル出力可能</span>
+        <button id="btnResetPresetScenarios" type="button" class="px-2 py-1 rounded bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-medium">
+          公式プリセット再追加
+        </button>
+      </div>
+    </div>
+  </div>
+

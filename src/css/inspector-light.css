@@ -1,0 +1,87 @@
+/* v15.2: high-contrast light inspector. One source of truth, including dynamic controls. */
+#inspectorPanel {
+  --ins-text:#1e293b; --ins-muted:#475569; --ins-border:#a8b5c2;
+  --ins-surface:#fff; --ins-nested:#f1f5f9; --ins-accent:#0f766e;
+  background:#e8edf2!important; color:var(--ins-text)!important;
+  border-color:var(--ins-border)!important; color-scheme:light;
+}
+/* Override inherited dark Tailwind utilities, including generated mechanism cards. */
+#inspectorPanel :is(div,span,label,p,small,kbd,button,input,select,textarea,option) {color:var(--ins-text)!important}
+#inspectorPanel :is([class^="text-gray-400"],[class*=" text-gray-400"],[class^="text-gray-500"],[class*=" text-gray-500"]) {color:var(--ins-muted)!important}
+#inspectorPanel :is([class^="bg-"],[class*=" bg-"]) {background-color:var(--ins-nested)!important}
+#inspectorPanel :is([class^="border-"],[class*=" border-"]) {border-color:var(--ins-border)!important}
+#inspectorPanel>div:first-child {background:#fff!important;border-bottom:1px solid var(--ins-border)!important}
+#inspectorPanel .inspector-tabs {background:#e8edf2!important;border-color:var(--ins-border)!important}
+#inspectorPanel .inspector-scroll .compact-inspector-card {background:var(--ins-surface)!important;border:1px solid var(--ins-border)!important}
+#inspectorPanel .compact-inspector-card>div:first-child {background:#e1e8ef!important;border-color:var(--ins-border)!important;border-radius:3px;padding:5px 4px;min-height:24px}
+#inspectorPanel .compact-inspector-card>div:first-child:hover {background:#d5e0e9!important}
+#inspectorPanel .compact-inspector-card>div:first-child .inspector-chevron {color:#334155!important}
+#inspectorPanel .compact-inspector-card>div:first-child>span:first-of-type {font-weight:700}
+#inspectorPanel .inspector-sec-body {background:#fff!important}
+#inspectorPanel .inspector-sec-body :is(div,span)[class*="rounded-full"][class*=" bg-"] {background:#64748b!important}
+#inspectorPanel :is(input:not([type=checkbox]):not([type=range]),select,textarea) {background:#fff!important;color:#0f172a!important;border:1px solid #8494a6!important;border-radius:4px}
+#inspectorPanel :is(button,kbd) {background:#fff!important;color:var(--ins-text)!important;border:1px solid #94a3b8!important;border-radius:4px}
+#inspectorPanel button:not(:disabled):hover {background:#e2e8f0!important;border-color:#64748b!important}
+#inspectorPanel button:disabled,#inspectorPanel input:disabled,#inspectorPanel select:disabled {opacity:.65;cursor:not-allowed}
+#inspectorPanel .inspector-tabs button[aria-pressed=true],#inspectorPanel #robotSelectorList button[class*="bg-indigo-"] {background:#334155!important;border-color:#334155!important;color:#fff!important;font-weight:700}
+#inspectorPanel #robotSelectorList button[class*="bg-indigo-"] span:not([class*="rounded-full"]) {color:#fff!important}
+#inspectorPanel #robotSelectorList button[class*="bg-indigo-"]:hover,#inspectorPanel .inspector-tabs button[aria-pressed=true]:hover {background:#273548!important}
+/* Preserve team identity, even inside selected robot buttons. */
+#inspectorPanel :is([class^="text-red-"],[class*=" text-red-"]) {color:#991b1b!important}
+#inspectorPanel :is([class^="text-blue-"],[class*=" text-blue-"]) {color:#1e40af!important}
+#inspectorPanel #spawnRedRobotBtn {background:#b91c1c!important;border-color:#991b1b!important}
+#inspectorPanel #spawnBlueRobotBtn {background:#1d4ed8!important;border-color:#1e40af!important}
+#inspectorPanel :is(#spawnRedRobotBtn,#spawnBlueRobotBtn) span {color:#fff!important;background:transparent!important}
+#inspectorPanel #spawnRedRobotBtn:hover {background:#991b1b!important}
+#inspectorPanel #spawnBlueRobotBtn:hover {background:#1e40af!important}
+#inspectorPanel #robotSelectorList span[class*="bg-red-"] {background:#ef4444!important;outline:1px solid #991b1b}
+#inspectorPanel #robotSelectorList span[class*="bg-blue-"] {background:#3b82f6!important;outline:1px solid #1e40af}
+#inspectorPanel #robotSelectorList span[class*="bg-emerald-"] {background:#10b981!important}
+#inspectorPanel #robotSelectorList span[class*="bg-amber-"] {background:#f59e0b!important}
+/* Readable status badges, not decorative colors on ordinary labels. */
+#inspectorPanel span:is([class*=" bg-emerald-900"],[class*=" bg-emerald-700"]) {background:#dcfce7!important;color:#166534!important;border-color:#86b79a!important}
+#inspectorPanel span[class*=" bg-amber-900"] {background:#fef3c7!important;color:#854d0e!important;border-color:#b9a36c!important}
+#inspectorPanel span:is([class*=" bg-rose-900"],[class*=" bg-rose-700"]) {background:#fee2e2!important;color:#991b1b!important;border-color:#d99a9a!important}
+#inspectorPanel input[type=checkbox],.auto-panel input[type=checkbox] {accent-color:#0f766e!important}
+#inspectorPanel #chkRedTouched {accent-color:#b91c1c!important}
+#inspectorPanel #chkBlueTouched {accent-color:#1d4ed8!important}
+/* Native sliders retain keyboard interaction and value fill; override every old accent utility. */
+#inspectorPanel input[type=range],.auto-panel input[type=range] {appearance:auto!important;-webkit-appearance:auto!important;accent-color:#0f766e!important;background:transparent!important;min-height:18px;cursor:pointer}
+#inspectorPanel :is(button,input,select,textarea):focus-visible,.auto-panel :is(button,input,select):focus-visible {outline:2px solid #0f766e!important;outline-offset:2px}
+#inspectorPanel .inspector-scroll::-webkit-scrollbar-track {background:#e8edf2}
+#inspectorPanel .inspector-scroll::-webkit-scrollbar-thumb {background:#94a3b8;border-radius:5px}
+.auto-panel{background:#fff;color:#243244;border-color:#cbd5e1;color-scheme:light}.auto-top{background:#f1f5f9;border-bottom:1px solid #d1d5db}.auto-top small,.auto-panel small,.auto-panel label{color:#475569}.auto-section{border-color:#e2e8f0}.auto-panel input:not([type=checkbox]):not([type=range]),.auto-panel select{background:white;color:#1e293b;border-color:#cbd5e1}.auto-panel button{background:#f8fafc;color:#334155;border-color:#cbd5e1}.auto-panel .auto-primary{background:#047857;color:#fff;border-color:#047857}.auto-panel .auto-danger{background:#9f1239;color:#fff;border-color:#9f1239}.auto-panel output,.auto-panel pre{background:#f1f5f9;color:#334155;border-color:#94a3b8}.auto-panel .auto-band-chip{background:#f1f5f9;color:#334155;border-color:#cbd5e1}.auto-panel .auto-band-chip.blocked{background:#fee2e2;color:#991b1b;border-color:#ef4444}.auto-panel .schedule-row{background:#f8fafc;border-color:#d1d5db}.schedule-row>summary .schedule-time,.schedule-row>summary .schedule-state,.schedule-panel>summary span{color:#475569}.schedule-form{border-color:#d1d5db}.schedule-state[data-state=running]{color:#92400e!important}.schedule-state[data-state=done]{color:#166534!important}.schedule-state[data-state=failed],.schedule-message{color:#b91c1c!important}
+#allyScheduleList{display:grid;gap:5px}.score-history-scroll{max-height:42vh;overflow:auto}.score-history-table th{position:sticky;top:0}.score-history-table td:nth-child(2),.score-history-table td:nth-child(4){color:#b91c1c}.score-history-table td:nth-child(3),.score-history-table td:nth-child(5){color:#1d4ed8}.score-history-table td{font-variant-numeric:tabular-nums}.score-history-table th:nth-child(2){color:#b91c1c}.score-history-table th:nth-child(3){color:#1d4ed8}
+
+/* Both physical robots use the same readable telemetry layout and team colors. */
+.duel-telemetry-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.duel-telemetry{min-width:0;padding:6px;border:1px solid #cbd5e1;border-left:3px solid #64748b;border-radius:4px;background:#fff;display:grid;gap:3px}.duel-telemetry strong{font-size:11px;overflow-wrap:anywhere}.duel-telemetry small{font-size:10px;font-variant-numeric:tabular-nums}.duel-telemetry[data-team=red]{border-left-color:#b91c1c}.duel-telemetry[data-team=red] strong{color:#991b1b}.duel-telemetry[data-team=blue]{border-left-color:#1d4ed8}.duel-telemetry[data-team=blue] strong{color:#1e40af}
+
+/* v15.6: flat monochrome section headings, not boxed gray cards.
+   Keep input boundaries, team colors, status colors and top toolbar unchanged. */
+#inspectorPanel {--ins-text:#111; background:#fff!important}
+#inspectorPanel .inspector-scroll {background:#fff!important}
+#inspectorPanel .inspector-scroll .compact-inspector-card {
+  background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#inspectorPanel .compact-inspector-card>div:first-child,
+#inspectorPanel .compact-inspector-card>div:first-child:hover {
+  background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#111!important;
+}
+#inspectorPanel .compact-inspector-card>div:first-child .inspector-chevron,
+#inspectorPanel .compact-inspector-card>div:first-child .inspector-chevron+span {color:#111!important}
+#inspectorPanel .compact-inspector-card>div:first-child .inspector-chevron+span>span[class*="rounded-full"] {display:none}
+#inspectorPanel .compact-inspector-card>div:first-child:hover .inspector-chevron+span {text-decoration:underline;text-underline-offset:3px}
+#inspectorPanel .inspector-tabs {background:#fff!important}
+#inspectorPanel .inspector-tabs button,#inspectorPanel .inspector-tabs button:hover {
+  background:#fff!important;color:#111!important;border:0!important;border-radius:0!important;
+}
+#inspectorPanel .inspector-tabs button[aria-pressed=true],
+#inspectorPanel .inspector-tabs button[aria-pressed=true]:hover {
+  background:#fff!important;color:#111!important;border:0!important;border-bottom:2px solid #111!important;
+}
+.auto-panel .auto-top {background:#fff;color:#111}
+.auto-panel details.schedule-panel>summary {background:#fff;border:0;border-radius:0;color:#111}
+.auto-panel details.schedule-panel>summary:hover strong {text-decoration:underline;text-underline-offset:3px}
+.auto-panel .schedule-row {background:#fff;border:0;border-top:1px solid #e5e7eb;border-radius:0}
+.auto-panel .schedule-row>summary {color:#111;background:#fff}

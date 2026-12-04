@@ -1,0 +1,128 @@
+    /* v14.2 compact workbench. No simulation or data settings are modified. */
+    #compactHeader.hidden,#inspectorPanel.hidden,#focusViewFloatingBar.hidden{display:none!important}
+    #compactHeader{padding:5px 10px;box-shadow:0 1px 4px #0f172a0a;flex-shrink:0}
+    #compactTop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;max-width:none}
+    #compactProjects{display:flex;min-width:110px;max-width:220px;flex:0 1 210px;border-radius:5px;padding:3px 5px;gap:4px}
+    #projectTabsList{min-width:0;flex:1;overflow-x:auto;white-space:nowrap}
+    #compactScore{display:flex;flex-wrap:nowrap;gap:4px;padding:3px 6px;border-radius:6px;flex-shrink:0;align-items:center}
+    #compactScore>div{gap:4px;padding-left:4px;padding-right:4px}
+    #compactScore>div:first-child{padding-left:0} #compactScore>div:last-child{padding-right:0}
+    #compactScore button{min-height:21px;white-space:nowrap} #redTotalScore,#blueTotalScore{font-size:17px}
+    #compactActions{display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;gap:4px;flex-wrap:wrap}
+    #compactActions>button,#compactActions summary{font-size:11px;line-height:1.25;padding:5px 7px;border-radius:5px;min-height:28px;white-space:nowrap;box-sizing:border-box}
+    #compactActions>button svg{width:12px;height:12px} #compactActions>button#toggleInspectorBtn svg{display:none}
+    .compact-menu{position:relative;flex-shrink:0} .compact-menu summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:600;user-select:none}
+    .compact-menu summary::-webkit-details-marker{display:none} .compact-menu summary::after{content:'▾';color:#64748b;font-size:9px}
+    .compact-menu[open] summary{background:#e2e8f0;border-color:#94a3b8}
+    .compact-menu-list{display:grid;position:absolute;top:calc(100% + 5px);right:0;width:max-content;min-width:150px;max-width:min(320px,calc(100vw - 24px));padding:5px;gap:3px;border:1px solid #cbd5e1;border-radius:7px;background:white;box-shadow:0 8px 24px #0f172a26;z-index:50}
+    .compact-menu:not([open]) .compact-menu-list{display:none!important}
+    .compact-menu-list>button{width:100%;justify-content:flex-start;min-height:28px;text-align:left;font-size:11px;border-radius:4px;padding:5px 7px;white-space:nowrap}
+    .compact-menu-list #resetZoomBtn span{display:inline}
+    .compact-guide{display:grid;gap:4px;border-top:1px solid #e2e8f0;padding:5px 0 0;font-size:11px}
+    .compact-guide>div:not(.hidden){display:flex;flex-wrap:wrap;white-space:normal} .compact-guide #compactLegend{display:flex!important;flex-wrap:wrap;gap:6px;padding:4px}
+    #compactStatus{margin:4px 0 0;padding:3px 0 0;gap:4px;max-width:none;min-height:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    #compactStatus>div{gap:4px;min-width:0} #compactStatus #coordHUD{font-size:10px;padding:2px 6px;gap:5px;max-width:100%;white-space:normal;flex-wrap:wrap;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
+    #compactStatus #selectedObjName{color:#334155} #compactStatus #selectedObjSpeed{color:#047857} #compactStatus #modeStatusBadge{font-size:10px;padding:1px 6px}
+    #controlOverlayBanner{padding:2px 6px;font-size:10px;margin-bottom:2px} #focusViewFloatingBar{padding:4px 8px;gap:4px}
+    #inspectorPanel{min-width:0;max-height:none;box-shadow:none} #inspectorPanel>div:first-child{padding:5px 8px;gap:4px}
+    #inspectorPanel .inspector-scroll{padding:6px;min-height:0;overflow:auto;font-size:11px}
+    .inspector-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:4px 6px;border-bottom:1px solid #374151;background:#111827;flex-shrink:0}
+    .inspector-tabs button{padding:6px 2px;border:1px solid transparent;border-radius:4px;color:#9ca3af!important;font-size:11px;font-weight:600;white-space:nowrap}
+    .inspector-tabs button[aria-pressed=true]{background:#374151;border-color:#64748b;color:#f8fafc!important}
+    #inspectorPanel .compact-inspector-card[hidden]{display:none!important}
+    #inspectorPanel .inspector-scroll>.compact-inspector-card,#inspectorPanel #robotInspectorFields>.compact-inspector-card{margin:0 0 5px;padding:6px;border-radius:5px;min-width:0}
+    #inspectorPanel #robotInspectorFields{margin-top:0}
+    #inspectorPanel .compact-inspector-card>div:first-child{font-size:11px;gap:3px;flex-wrap:wrap;min-height:19px;line-height:1.3}
+    #inspectorPanel .compact-inspector-card>div:first-child>span:first-child{min-width:0;flex-wrap:wrap;gap:3px}
+    #inspectorPanel .inspector-sec-body{margin-top:3px;padding-top:2px}
+    #inspectorPanel .inspector-sec-body>:not([hidden])~:not([hidden]){margin-top:5px}
+    #inspectorPanel input,#inspectorPanel select{min-width:0;max-width:100%}
+    #inspectorPanel input[type=range]{min-width:26px}
+    #inspectorPanel .inspector-sec-body button{padding-top:3px;padding-bottom:3px}
+    #inspectorPanel .inspector-sec-body input:not([type=checkbox]):not([type=range]),#inspectorPanel .inspector-sec-body select{font-size:11px;padding-top:2px;padding-bottom:2px}
+    #inspectorPanel #robotSelectorList{gap:3px}
+    .video-record-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#fff;border:1px solid #cbd5e1;color:#334155;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+    .video-record-btn:hover{background:#f1f5f9}.video-record-btn:disabled{opacity:.6;cursor:wait}.video-dot{width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;flex-shrink:0}
+    .video-record-btn[data-recording=true]{background:#b91c1c;border-color:#ef4444;color:white;font-variant-numeric:tabular-nums}.video-record-btn[data-recording=true] .video-dot{border-radius:1px;background:white}
+    #focusViewFloatingBar .video-record-btn:not([data-recording=true]){background:#334155;color:white;border-color:#64748b}
+    .auto-panel{top:84px;max-height:calc(100vh - 96px)}
+    @media(min-width:1024px){#inspectorPanel{width:288px;max-width:30vw;max-height:100%;flex-shrink:0}}
+    @media(min-width:1500px){#inspectorPanel{width:306px}}
+    @media(max-width:1023px){#compactActions{justify-content:flex-start;flex:1 0 100%}#inspectorPanel{max-height:48vh}.auto-panel{top:8px;max-height:calc(100vh - 16px)}}
+    @media(max-width:520px){#compactProjects{max-width:100%;flex:1 1 100%}#compactScore{width:100%;justify-content:center;flex-shrink:1}#compactActions{gap:3px}#compactActions>button,#compactActions summary{padding:4px 5px;font-size:10px}.compact-menu-list{position:fixed;left:8px;right:8px;top:auto;width:auto;max-width:none}.compact-guide{max-width:none}#compactStatus #coordHUD{font-size:9px}}
+
+    /* Keep the everyday tools on a single line at typical desktop widths. */
+    #compactTop{justify-content:flex-start}
+    #compactProjects{max-width:185px;flex-basis:185px}
+    #compactScore{margin-left:auto}
+    #compactScore .compact-team-score{position:relative;align-self:stretch;outline-offset:2px}
+    #compactScore #redScoreDetail,#compactScore #blueScoreDetail{position:absolute;top:calc(100% + 8px);left:0;display:block;visibility:hidden;white-space:nowrap;padding:5px 7px;border-radius:5px;background:#111827;color:#e5e7eb;box-shadow:0 4px 12px #0003;z-index:51}
+    #compactScore #blueScoreDetail{left:auto;right:0}
+    #compactScore .compact-team-score:hover #redScoreDetail,#compactScore .compact-team-score:hover #blueScoreDetail,#compactScore .compact-team-score:focus #redScoreDetail,#compactScore .compact-team-score:focus #blueScoreDetail{visibility:visible}
+    #compactActions{flex:1 1 0;min-width:max-content}
+    #compactStatus #activeDigitBadge.hidden,#compactStatus #modeStatusBadge.hidden,.compact-guide #controlModeGuide.hidden,.compact-guide #editModeGuide.hidden{display:none!important}
+    #inspectorPanel .compact-inspector-card>div:first-child{justify-content:flex-start}
+    #inspectorPanel .compact-inspector-card .inspector-chevron{flex:0 0 8px;margin:0;font-size:9px}
+    #inspectorPanel .compact-inspector-card .inspector-chevron+span{flex:1 1 auto;min-width:0}
+    #inspectorPanel .compact-inspector-card .inspector-chevron+span>span{flex-shrink:0}
+    @media(max-width:1199px){#compactActions{min-width:0;flex:1 1 100%;justify-content:flex-start}}
+    @media(max-width:520px){#compactProjects{max-width:100%;flex:1 1 100%}#compactScore{margin-left:0}}
+
+/* v14.7 stable toolbar: the timer is anchored independently of changing action labels. */
+#compactTop{display:grid;grid-template-columns:minmax(0,1fr) 326px minmax(0,1fr);align-items:center;gap:6px}
+#compactProjects{max-width:100%;width:100%;min-width:0;box-sizing:border-box;flex:none;grid-column:1;grid-row:1}
+#compactProjects>span{font-size:9px} #addProjectBtn{width:26px;height:26px;display:inline-flex;justify-content:center;align-items:center;flex:none;font-size:16px;padding:0}
+#compactScore{grid-column:2;grid-row:1;margin:0;box-sizing:border-box;display:grid;grid-template-columns:79px 144px 79px;justify-content:center;gap:4px;width:326px;min-width:0}
+#compactScore>div{min-width:0;justify-content:center} #compactScore>div:nth-child(2){width:144px;box-sizing:border-box;padding:0}
+#compactScore #matchTimerDisplay{display:inline-block;min-width:48px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+#compactScore #cycleTimerModeBtn{width:54px;padding-inline:2px} #compactScore #toggleTimerBtn,#compactScore #resetTimerBtn{width:19px;flex:none;padding-inline:0}
+#compactScore .compact-team-score>div:first-child,#compactScore .compact-team-score>div:last-child{min-width:0} #compactScore .compact-team-score span{font-variant-numeric:tabular-nums}
+#compactScore #redPossessionTag,#compactScore #bluePossessionTag{position:absolute;top:-5px;left:0;font-size:7px}
+#compactActions{grid-column:1/-1;grid-row:2;min-width:0;justify-content:center;gap:4px;flex-wrap:wrap}
+#compactActions #toggleControlModeBtn{width:96px;justify-content:center} #compactActions #videoRecordBtn{min-width:86px}
+#compactStatus{min-height:22px;margin-top:2px;padding-top:2px} #controlOverlayBanner{display:none!important}
+#inspectorPanel .inspector-scroll{padding:5px} #inspectorPanel .compact-inspector-card{padding:5px!important}
+@media(min-width:1450px){#compactTop{grid-template-columns: minmax(0,1fr) 326px minmax(0,1fr)}#compactActions{grid-column:1/-1}}
+@media(max-width:660px){#compactTop{grid-template-columns:minmax(0,1fr)}#compactProjects{grid-column:1;grid-row:1}#compactScore{grid-column:1;grid-row:2;max-width:100%;justify-self:center}#compactActions{grid-column:1;grid-row:3;justify-content:flex-start}}
+
+/* v14.9: light match scoreboard; scope colors to this UI only. */
+#compactScore{background:#fff;color:#334155;border:1px solid #cbd5e1;box-shadow:0 1px 3px #0f172a0a}
+#compactScore>div:first-child,#compactScore>div:last-child{border-color:#e2e8f0}
+#compactScore>div:first-child>div:last-child{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+#compactScore>div:last-child>div:first-child{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+#compactScore>div:first-child .text-red-700,#redTotalScore{color:#b91c1c}
+#compactScore>div:last-child .text-blue-700,#blueTotalScore{color:#1d4ed8}
+#compactScore .compact-team-score>div:has(> #redTotalScore),#compactScore .compact-team-score>div:has(> #blueTotalScore){min-width:0;white-space:nowrap;padding-inline:3px;box-sizing:border-box}
+#compactScore #redTotalScore,#compactScore #blueTotalScore{display:inline-block;line-height:1.2}
+#compactScore #matchTimerDisplay,#focusViewTimerMirror{color:#047857;cursor:pointer}
+#compactScore #matchTimerDisplay:hover,#focusViewTimerMirror:hover{color:#065f46}
+#compactScore #matchTimerDisplay.text-rose-400{color:#be123c}
+#compactScore #matchTimerDisplay.text-amber-300{color:#92400e}
+#compactScore #matchVerdictBadge{color:#475569}
+#compactScore #matchVerdictBadge.text-red-300{color:#b91c1c}
+#compactScore #matchVerdictBadge.text-blue-300{color:#1d4ed8}
+#compactScore #redScoreDetail,#compactScore #blueScoreDetail{background:#fff;color:#334155;border:1px solid #cbd5e1;box-shadow:0 4px 12px #0f172a1a}
+#compactScore button,#focusViewFloatingBar :is(#focusTimerToggleBtn,#focusRetryBtn,#focusResetBtn,#exitFocusViewBtn){background:#f8fafc;color:#334155;border-color:#cbd5e1}
+#compactScore button:hover,#focusViewFloatingBar :is(#focusTimerToggleBtn,#focusRetryBtn,#focusResetBtn,#exitFocusViewBtn):hover{background:#e2e8f0;color:#0f172a}
+#compactScore button:focus-visible,#focusViewFloatingBar button:focus-visible{outline:2px solid #64748b;outline-offset:2px}
+#focusViewFloatingBar{background:#fff;color:#334155;border-color:#e2e8f0}
+#focusViewFloatingBar .video-record-btn:not([data-recording=true]){background:#fff;color:#334155;border-color:#cbd5e1}
+#focusViewFloatingBar .video-record-btn:not([data-recording=true]):hover{background:#f1f5f9}
+
+/* v14.10: visually separate recording from the inspector. */
+#compactActions > #toggleInspectorBtn{margin-inline-start:10px}
+.compact-menu-separator{border:0;border-top:1px solid #e2e8f0;margin:3px 4px}
+
+/* v14.11: project actions belong to the project selector; one-button separation. */
+#compactActions > #toggleInspectorBtn{margin-inline-start:60px}
+#compactProjectMenu{flex:0 0 auto}
+#compactProjectMenu summary{font-size:10px;line-height:1.25;min-height:26px;padding:4px 6px;border-radius:5px;white-space:nowrap;box-sizing:border-box}
+#compactProjectMenu .compact-menu-list{left:0;right:auto}
+
+/* v15.5: stable score offset and consistent menu outlines. */
+@media(min-width:761px){#compactScore{transform:translateX(52px)}#compactTop{grid-template-columns:minmax(0,1fr) 326px minmax(52px,1fr)}}
+#compactActions>button,#compactActions .compact-menu>summary,.compact-menu-list>button,.compact-menu-list>a.help-link,#compactProjectMenu>summary{border:1px solid #94a3b8!important;border-radius:5px;box-sizing:border-box}
+.compact-menu-list>button,.compact-menu-list>a.help-link{background:#fff;color:#334155;min-height:28px;padding:5px 7px}
+.compact-menu-list>button:hover,.compact-menu-list>a.help-link:hover{background:#e2e8f0}
+.auto-panel details.schedule-panel>summary{background:#fff;border:0;border-radius:0;padding:6px;color:#111}
+#inspectorPanel .inspector-sec-body.hidden{display:none!important}

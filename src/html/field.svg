@@ -1,0 +1,309 @@
+          <!-- 横向きSVG図面 (アスペクト比 16:10 相当) -->
+          <svg id="cadSvg" viewBox="65 36 1205 812" preserveAspectRatio="xMidYMid meet" class="w-full h-full max-w-full max-h-full block bg-white" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#000000" />
+            </marker>
+            <marker id="arrowEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#000000" />
+            </marker>
+            <clipPath id="detailAClip">
+              <circle cx="235" cy="430" r="145" />
+            </clipPath>
+            <clipPath id="detailBClip"><circle cx="235" cy="430" r="145" /></clipPath>
+            <pattern id="meshPatternAmber" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#d97706" stroke-width="0.7" stroke-opacity="0.45" />
+              <line x1="0" y1="0" x2="5" y2="0" stroke="#d97706" stroke-width="0.7" stroke-opacity="0.45" />
+            </pattern>
+            <pattern id="meshPatternRed" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#dc2626" stroke-width="0.7" stroke-opacity="0.45" />
+              <line x1="0" y1="0" x2="5" y2="0" stroke="#dc2626" stroke-width="0.7" stroke-opacity="0.45" />
+            </pattern>
+            <pattern id="meshPatternBlue" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#2563eb" stroke-width="0.7" stroke-opacity="0.45" />
+              <line x1="0" y1="0" x2="5" y2="0" stroke="#2563eb" stroke-width="0.7" stroke-opacity="0.45" />
+            </pattern>
+            <!-- ヘッドゾーン斜線ハッチング（赤/青） -->
+            <pattern id="headZoneHatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#fee2e2" fill-opacity="0.55" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#ef4444" stroke-width="1.2" stroke-opacity="0.32" />
+            </pattern>
+            <pattern id="headZoneHatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="8" height="8" fill="#dbeafe" fill-opacity="0.55" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#3b82f6" stroke-width="1.2" stroke-opacity="0.32" />
+            </pattern>
+          </defs>
+
+          <!-- 背景白紙 -->
+          <rect x="0" y="0" width="1400" height="860" fill="#ffffff" />
+
+          <!-- 図面外枠フレーム（非表示） -->
+
+          <!-- ===================================================================== -->
+          <!-- 1. 図形本体レイヤー                                                    -->
+          <!-- ===================================================================== -->
+          <g id="geometry-layer">
+            <!-- 左側：ロボット追従 拡大ビュー A (1:20) -->
+            <g id="detail-a-geometry">
+              <circle cx="235" cy="430" r="145" fill="#f8fafc" />
+              <g clip-path="url(#detailAClip)">
+                <g id="detail-a-field-transform">
+                  <use href="#main-field-geometry" />
+                </g>
+                <g id="detail-a-objects-layer"></g>
+                <g opacity="0.25" pointer-events="none">
+                  <line x1="227" y1="430" x2="243" y2="430" stroke="#b91c1c" stroke-width="1" />
+                  <line x1="235" y1="422" x2="235" y2="438" stroke="#b91c1c" stroke-width="1" />
+                </g>
+              </g>
+              <circle cx="235" cy="430" r="145" fill="none" stroke="#b91c1c" stroke-width="1.5" />
+              <text id="detailATitle" x="235" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">A (1:20) — 赤機体拡大図</text>
+              <text id="detailASubtitle" x="235" y="273" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">追従対象: 赤ロボット 1号機</text>
+              <text id="detailACoordsLabel" x="235" y="596" text-anchor="middle" font-size="10.5" font-family="'Inter', monospace" fill="#4b5563">中心: X --- mm, Y --- mm</text>
+            </g>
+            <g id="detail-b-geometry">
+              <circle cx="235" cy="430" r="145" fill="#f8fafc" />
+              <g clip-path="url(#detailBClip)">
+                <g id="detail-b-field-transform">
+                  <use href="#main-field-geometry" />
+                </g>
+                <g id="detail-b-objects-layer"></g>
+                <g opacity="0.25" pointer-events="none">
+                  <line x1="227" y1="430" x2="243" y2="430" stroke="#1d4ed8" stroke-width="1" />
+                  <line x1="235" y1="422" x2="235" y2="438" stroke="#1d4ed8" stroke-width="1" />
+                </g>
+              </g>
+              <circle cx="235" cy="430" r="145" fill="none" stroke="#1d4ed8" stroke-width="1.5" />
+              <text id="detailBTitle" x="235" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">B (1:20) — 青機体拡大図</text>
+              <text id="detailBSubtitle" x="235" y="273" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">追従対象: 青ロボット 1号機</text>
+              <text id="detailBCoordsLabel" x="235" y="596" text-anchor="middle" font-size="10.5" font-family="'Inter', monospace" fill="#4b5563">中心: X --- mm, Y --- mm</text>
+            </g>
+
+            <!-- 右側：メインフィールド平面図本体 -->
+            <g id="main-field-geometry">
+              <!-- 1. 外周木枠（7000mm x 6924mm） -->
+              <rect x="560" y="80" width="686" height="678.55" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+              <rect x="563.72" y="83.72" width="678.56" height="671.11" fill="none" stroke="#000000" stroke-width="1.1" />
+
+              <!-- 1b. 各トレンチエリア（第1〜第4）内のヘッドゾーン（動的レンダリング：計8区画） -->
+              <g id="head-zones-layer"></g>
+
+              <!-- 2. 中央エリアの白線グリッド（トレンチエリア・ヘッドゾーン境界：内法350mm準拠） -->
+              <line x1="750.42" y1="83.72" x2="750.42" y2="754.83" stroke="#000000" stroke-width="0.9" />
+              <line x1="754.14" y1="83.72" x2="754.14" y2="754.83" stroke="#000000" stroke-width="0.9" />
+              <line x1="1051.86" y1="83.72" x2="1051.86" y2="754.83" stroke="#000000" stroke-width="0.9" />
+              <line x1="1055.58" y1="83.72" x2="1055.58" y2="754.83" stroke="#000000" stroke-width="0.9" />
+
+              <!-- 左ヘッドゾーン境界白線（幅38mm、トレンチ左端から内法350mm） -->
+              <line x1="788.44" y1="83.72" x2="788.44" y2="754.83" stroke="#000000" stroke-width="0.85" />
+              <line x1="792.16" y1="83.72" x2="792.16" y2="754.83" stroke="#000000" stroke-width="0.85" />
+              <!-- 中央白線 -->
+              <line x1="901.14" y1="83.72" x2="901.14" y2="754.83" stroke="#000000" stroke-width="0.85" />
+              <line x1="904.86" y1="83.72" x2="904.86" y2="754.83" stroke="#000000" stroke-width="0.85" />
+              <!-- 右ヘッドゾーン境界白線（幅38mm、トレンチ右端から内法350mm） -->
+              <line x1="1013.84" y1="83.72" x2="1013.84" y2="754.83" stroke="#000000" stroke-width="0.85" />
+              <line x1="1017.56" y1="83.72" x2="1017.56" y2="754.83" stroke="#000000" stroke-width="0.85" />
+
+              <!-- 3. 中央エリアの3つの長方形木枠エンクロージャー（トレンチエリアを4区画に分割） -->
+              <g>
+                <rect x="754.14" y="181.72" width="297.72" height="98.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" />
+                <rect x="757.86" y="185.44" width="290.28" height="90.56" fill="none" stroke="#000000" stroke-width="0.9" />
+              </g>
+              <g>
+                <rect x="754.14" y="370.28" width="297.72" height="98.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" />
+                <rect x="757.86" y="374.00" width="290.28" height="90.56" fill="none" stroke="#000000" stroke-width="0.9" />
+              </g>
+              <g>
+                <rect x="754.14" y="558.83" width="297.72" height="98.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" />
+                <rect x="757.86" y="562.55" width="290.28" height="90.56" fill="none" stroke="#000000" stroke-width="0.9" />
+              </g>
+
+              <!-- 3b. 物理木枠（壁）レンダリング＆衝突ハイライトレイヤー（幅38mm・高さ89mm準拠） -->
+              <g id="walls-physics-layer"></g>
+
+              <!-- 4. ベースゾーン（350mm x 350mm：キャンプ設置ゾーン） -->
+              <g id="left-base-zone">
+                <rect x="711.2" y="402.13" width="34.3" height="34.3" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+                <rect x="714.92" y="405.85" width="26.86" height="26.86" fill="none" stroke="#000000" stroke-width="0.8" />
+              </g>
+              <g id="right-base-zone">
+                <rect x="1060.5" y="402.13" width="34.3" height="34.3" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+                <rect x="1064.22" y="405.85" width="26.86" height="26.86" fill="none" stroke="#000000" stroke-width="0.8" />
+              </g>
+
+              <!-- 5. 左側エリア：700x700mm スタートゾーン枠 & プラント（15箇所） -->
+              <g id="left-start-zone">
+                <rect x="578.42" y="384.98" width="68.6" height="68.6" fill="#fef2f2" stroke="#000000" stroke-width="1.4" />
+                <rect x="582.14" y="388.70" width="61.16" height="61.16" fill="none" stroke="#000000" stroke-width="0.9" />
+                <circle cx="578.42" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="607.82" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="637.22" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="382.53" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="394.78" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="407.03" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="419.28" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="431.53" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="443.78" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="456.03" r="1.4" fill="#000000" />
+                <circle cx="578.42" cy="468.28" r="1.4" fill="#000000" />
+                <circle cx="607.82" cy="468.28" r="1.4" fill="#000000" />
+                <circle cx="637.22" cy="468.28" r="1.4" fill="#000000" />
+                <circle cx="666.62" cy="468.28" r="1.4" fill="#000000" />
+              </g>
+
+              <!-- 6. 右側エリア：700x700mm スタートゾーン枠 & プラント（15箇所） -->
+              <g id="right-start-zone">
+                <rect x="1158.98" y="384.98" width="68.6" height="68.6" fill="#eff6ff" stroke="#000000" stroke-width="1.4" />
+                <rect x="1162.70" y="388.70" width="61.16" height="61.16" fill="none" stroke="#000000" stroke-width="0.9" />
+                <circle cx="1227.58" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="1198.18" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="1168.78" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="370.28" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="382.53" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="394.78" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="407.03" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="419.28" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="431.53" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="443.78" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="456.03" r="1.4" fill="#000000" />
+                <circle cx="1227.58" cy="468.28" r="1.4" fill="#000000" />
+                <circle cx="1198.18" cy="468.28" r="1.4" fill="#000000" />
+                <circle cx="1168.78" cy="468.28" r="1.4" fill="#000000" />
+                <circle cx="1139.38" cy="468.28" r="1.4" fill="#000000" />
+              </g>
+            </g>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- 2. 寸法線・注記レイヤー                                                -->
+          <!-- ===================================================================== -->
+          <g id="dimensions-layer" style="display:none" class="dim-layer" font-family="'Inter', 'Noto Sans JP', sans-serif" font-size="11" fill="#000000">
+            <g id="callout-circle-a" pointer-events="none">
+              <circle id="calloutCircleRing" cx="612.72" cy="419.28" r="61.7" fill="none" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="5 3" />
+              <line id="calloutLeaderLine" x1="569" y1="376" x2="549" y2="356" stroke="#b91c1c" stroke-width="1.1" />
+              <text id="calloutLabelA" x="545" y="352" text-anchor="end" font-size="13" font-weight="700" fill="#b91c1c">A</text>
+            </g>
+            <g id="callout-circle-b" pointer-events="none">
+              <circle id="calloutCircleRingB" cx="612.72" cy="419.28" r="61.7" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="5 3" />
+              <line id="calloutLeaderLineB" x1="569" y1="376" x2="549" y2="356" stroke="#1d4ed8" stroke-width="1.1" />
+              <text id="calloutLabelB" x="545" y="352" text-anchor="end" font-size="13" font-weight="700" fill="#1d4ed8">B</text>
+            </g>
+
+            <!-- 6924 -->
+            <g id="dim-6924">
+              <line x1="556" y1="80" x2="495" y2="80" stroke="#000000" stroke-width="0.7" />
+              <line x1="556" y1="758.55" x2="495" y2="758.55" stroke="#000000" stroke-width="0.7" />
+              <line x1="502" y1="81.5" x2="502" y2="757.05" stroke="#000000" stroke-width="0.85" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="496" y="419.28" text-anchor="middle" font-size="11.5" transform="rotate(-90 496 419.28)">6924</text>
+            </g>
+
+            <!-- 左側縦寸法群 -->
+            <g id="dim-left-verticals">
+              <line x1="575" y1="384.98" x2="532" y2="384.98" stroke="#000000" stroke-width="0.7" />
+              <line x1="575" y1="453.58" x2="532" y2="453.58" stroke="#000000" stroke-width="0.7" />
+              <line x1="538" y1="386.5" x2="538" y2="452.0" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="533" y="419.28" text-anchor="middle" font-size="11" transform="rotate(-90 533 419.28)">700</text>
+
+              <line x1="575" y1="468.28" x2="532" y2="468.28" stroke="#000000" stroke-width="0.7" />
+              <line x1="538" y1="469.8" x2="538" y2="753.3" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="533" y="612" text-anchor="middle" font-size="11" transform="rotate(-90 533 612)">2862</text>
+
+              <line x1="600" y1="455" x2="600" y2="753.3" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="595" y="604" text-anchor="middle" font-size="11" transform="rotate(-90 595 604)">3112</text>
+
+              <line x1="708" y1="436.43" x2="692" y2="436.43" stroke="#000000" stroke-width="0.7" />
+              <line x1="696" y1="438" x2="696" y2="753.3" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="691" y="596" text-anchor="middle" font-size="11" transform="rotate(-90 691 596)">3287</text>
+
+              <line x1="714" y1="402.13" x2="714" y2="375" stroke="#000000" stroke-width="0.7" />
+              <line x1="742" y1="402.13" x2="742" y2="375" stroke="#000000" stroke-width="0.7" />
+              <line x1="715.5" y1="382" x2="740.5" y2="382" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="728" y="376" text-anchor="middle" font-size="10.5">350</text>
+            </g>
+
+            <!-- 中央上下寸法 & ヘッドゾーン幅寸法(350) -->
+            <g id="dim-central-1000-3000">
+              <!-- 上部ヘッドゾーン幅寸法（350mm） -->
+              <line x1="754.14" y1="80" x2="754.14" y2="60" stroke="#000000" stroke-width="0.7" />
+              <line x1="788.44" y1="80" x2="788.44" y2="60" stroke="#000000" stroke-width="0.7" />
+              <line x1="755.6" y1="66" x2="786.9" y2="66" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="771.3" y="59" text-anchor="middle" font-size="10">350</text>
+
+              <line x1="1017.56" y1="80" x2="1017.56" y2="60" stroke="#000000" stroke-width="0.7" />
+              <line x1="1051.86" y1="80" x2="1051.86" y2="60" stroke="#000000" stroke-width="0.7" />
+              <line x1="1019.0" y1="66" x2="1050.4" y2="66" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="1034.7" y="59" text-anchor="middle" font-size="10">350</text>
+
+              <line x1="814" y1="85" x2="814" y2="180.2" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="809" y="132" text-anchor="middle" font-size="10.5" transform="rotate(-90 809 132)">1000</text>
+
+              <line x1="836" y1="85" x2="836" y2="180.2" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="831" y="132" text-anchor="middle" font-size="10.5" transform="rotate(-90 831 132)">2000</text>
+
+              <line x1="864" y1="85" x2="864" y2="180.2" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="859" y="132" text-anchor="middle" font-size="10.5" transform="rotate(-90 859 132)">3000</text>
+
+              <line x1="814" y1="658.3" x2="814" y2="753.3" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="809" y="706" text-anchor="middle" font-size="10.5" transform="rotate(-90 809 706)">1000</text>
+
+              <line x1="836" y1="658.3" x2="836" y2="753.3" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="831" y="706" text-anchor="middle" font-size="10.5" transform="rotate(-90 831 706)">2000</text>
+
+              <line x1="864" y1="658.3" x2="864" y2="753.3" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="859" y="706" text-anchor="middle" font-size="10.5" transform="rotate(-90 859 706)">3000</text>
+            </g>
+
+            <!-- 右側寸法群 -->
+            <g id="dim-right-side">
+              <line x1="1062" y1="436.43" x2="1062" y2="462" stroke="#000000" stroke-width="0.7" />
+              <line x1="1093" y1="436.43" x2="1093" y2="462" stroke="#000000" stroke-width="0.7" />
+              <line x1="1063.5" y1="456" x2="1091.5" y2="456" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="1077.5" y="470" text-anchor="middle" font-size="10.5">350</text>
+
+              <line x1="1158.98" y1="456" x2="1158.98" y2="482" stroke="#000000" stroke-width="0.7" />
+              <line x1="1227.58" y1="456" x2="1227.58" y2="482" stroke="#000000" stroke-width="0.7" />
+              <line x1="1160.5" y1="476" x2="1226.0" y2="476" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="1193.28" y="490" text-anchor="middle" font-size="11">700</text>
+
+              <line x1="1053.72" y1="470" x2="1053.72" y2="520" stroke="#000000" stroke-width="0.7" />
+              <line x1="1227.58" y1="484" x2="1227.58" y2="520" stroke="#000000" stroke-width="0.7" />
+              <line x1="1055.2" y1="513" x2="1226.0" y2="513" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="1140.6" y="527" text-anchor="middle" font-size="11">1612</text>
+            </g>
+
+            <!-- 下外側横寸法群 -->
+            <g id="dim-bottom-horizontals">
+              <line x1="1053.72" y1="761" x2="1053.72" y2="795" stroke="#000000" stroke-width="0.7" />
+              <line x1="1092.92" y1="761" x2="1092.92" y2="795" stroke="#000000" stroke-width="0.7" />
+              <line x1="1246" y1="761" x2="1246" y2="822" stroke="#000000" stroke-width="0.7" />
+              <line x1="560" y1="761" x2="560" y2="822" stroke="#000000" stroke-width="0.7" />
+
+              <line x1="1055.2" y1="788" x2="1091.4" y2="788" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="1073.3" y="801" text-anchor="middle" font-size="11">400</text>
+
+              <line x1="1094.4" y1="788" x2="1244.5" y2="788" stroke="#000000" stroke-width="0.8" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="1169.4" y="801" text-anchor="middle" font-size="11">1962</text>
+
+              <line x1="561.5" y1="815" x2="1244.5" y2="815" stroke="#000000" stroke-width="0.85" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)" />
+              <text x="903" y="829" text-anchor="middle" font-size="11.5">7000</text>
+            </g>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- 3. バスケットレイヤー（キャンプ・フロント）                           -->
+          <!-- ===================================================================== -->
+          <g id="auto-path-layer" pointer-events="none"></g>
+          <g id="baskets-layer"></g>
+
+          <!-- ===================================================================== -->
+          <!-- 4. ロボットレイヤー                                                    -->
+          <!-- ===================================================================== -->
+          <g id="robots-layer"></g>
+
+          <!-- ===================================================================== -->
+          <!-- 5. サプライレイヤー                                                    -->
+          <!-- ===================================================================== -->
+          <g id="supplies-layer"></g>
+
+          </svg>

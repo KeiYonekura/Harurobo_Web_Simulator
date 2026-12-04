@@ -1,0 +1,110 @@
+  <!-- v14 automation panel (independent of the existing Inspector) -->
+  <section id="autoPanel" hidden aria-label="自動作戦" class="auto-panel">
+    <div class="auto-top"><div><strong>自動作戦 / PATH LAB</strong><small>V15.7 · SIMULATION ONLY</small></div><button id="autoClose" type="button" aria-label="閉じる">×</button></div>
+    <div class="auto-body">
+      <div class="auto-grid"><label>味方機体<select id="autoRobot"></select></label><label>操作モード<select id="autoMode"><option value="strategy">敵操作・自動作戦</option><option value="route">指定座標への自動経路</option></select></label></div>
+      <details id="autoRouteFields" class="auto-section schedule-panel"><summary><strong>目標座標（フィールド左下原点・mm）</strong></summary><div class="auto-grid"><label>X <input id="autoX" type="number" value="1400" min="0" max="7000" step="1"></label><label>Y <input id="autoY" type="number" value="5700" min="0" max="6924" step="1"></label></div><button id="autoPick" type="button">盤面をクリックして指定</button></details>
+      <details id="autoEnemyFields" class="auto-section schedule-panel" hidden><summary><strong>敵（<span id="autoEnemyTeam">青</span>）の行動入力</strong></summary><small>Kで敵キャンプに1個収納（搭載権1回）。1〜4を押す → Fを押す（搭載・進入禁止）→ Fを離す（設置・進入解禁）→ 数字を離す（サプライ1個）。味方は自動運転のみ。</small><div id="autoKeyBands" class="auto-band-row" aria-live="polite"></div><small id="autoEnemyCredits">敵の残り搭載可能回数：0</small><small id="autoKeyStatus">キー入力待機</small><small>練習ルール：Fを離すと直ちに進入制限解除（公式2.3.7とは異なる）。</small><div hidden><label>取得したサプライ（Ctrlで複数選択可）<select id="autoEnemySupply" multiple size="4"></select></label><label>取得先（任意）<select id="autoEnemyDest"></select></label><button id="autoEnemySupplyApply" type="button">サプライ取得を反映</button><div class="auto-grid"><label>フロント<select id="autoEnemyFront"></select></label><label>敵の状態<select id="autoEnemyAction"><option value="hold">保持した</option><option value="place">得点HZに設置</option><option value="free">中央へ戻した</option></select></label></div><button id="autoEnemyFrontApply" type="button">フロント状態を反映</button><small id="autoEnemySummary"></small></div></details>
+      <details id="enemySchedulePanel" class="auto-section schedule-panel"><summary><strong>敵行動スケジュール</strong> <span id="enemyScheduleCount">0件</span></summary>
+        <label class="auto-check"><input type="checkbox" id="duelPhysical"> 両機体自動対戦（実走行・公式進入制限）</label><label id="duelRobotLabel" hidden>敵機体<select id="duelRobot"></select></label><label class="auto-check"><input type="checkbox" id="enemyScheduleEnabled" checked> 指定キューを実行（自動対戦でOFF・未登録なら自動作戦）</label>
+        <small id="duelQueueHint">簡易モード：指定時刻で状態を反映。</small><small id="duelStatus" hidden>実走行モード</small>
+        <div class="auto-actions"><button id="enemyScheduleAdd" type="button">＋ 行動追加</button><button id="enemyScheduleClear" type="button">全削除</button></div>
+        <output id="enemyScheduleStatus" aria-live="polite">行動を追加してください</output>
+        <div id="enemyScheduleList"></div>
+        <small>実行時は時間順。重複する行動は開始前に修正してください。キュー実行中は敵のK・F操作を無効にします。</small>
+      </details>
+      <details id="allySchedulePanel" class="auto-section schedule-panel"><summary><strong>味方行動スケジュール</strong> <span id="allyScheduleCount">0件</span></summary>
+        <label class="auto-check"><input type="checkbox" id="allyScheduleEnabled"> 指定キューのみで味方を制御</label>
+        <small>開始は経過秒。所要時間は予定枠（最低確保時間）です。実機体設定で走行し、間に合わなければ後続を遅延。キャンプ・フロント収納は必要なら指定サプライを取得します。把持機構（保持円）も命令ごとに指定可能です。</small>
+        <div class="auto-actions"><button id="allyScheduleAdd" type="button">＋ 行動追加</button><button id="allyScheduleClear" type="button">全削除</button></div>
+        <output id="allyScheduleStatus" aria-live="polite">行動を追加してください</output>
+        <div id="allyScheduleList"></div>
+        <small>時間順に実行。指定外の作戦は行いません。退避は優先します。到達不能などで予定終了から15秒経過しても計画できない場合は失敗として次へ進みます（搭載中は安全な設置を優先）。キュー無効時は従来の自動作戦。</small>
+      </details>
+      <details id="duelTelemetry" class="auto-section schedule-panel" hidden><summary><strong>両機体の走行情報</strong></summary><div class="duel-telemetry-grid"><div id="duelAllyTelemetry" class="duel-telemetry"><strong></strong><small class="duel-speed"></small><small class="duel-holds"></small><small class="duel-front"></small><small class="duel-bands"></small><small class="duel-task"></small></div><div id="duelEnemyTelemetry" class="duel-telemetry"><strong></strong><small class="duel-speed"></small><small class="duel-holds"></small><small class="duel-front"></small><small class="duel-bands"></small><small class="duel-task"></small></div></div></details>
+      <details class="auto-section schedule-panel"><summary><strong>走行設定</strong></summary><div class="auto-grid"><small>速度・加減速・回転・機構時間はInspector設定に従います</small><label class="auto-check"><input id="autoCount" type="checkbox" checked> 3秒カウント</label></div><div class="auto-grid"><label class="auto-check"><input id="autoSound" type="checkbox"> 効果音</label><label class="auto-check"><input id="autoShowTrace" type="checkbox" checked> 経路・動線表示</label></div></details><div class="auto-section"><div class="auto-actions"><button id="autoPreview" type="button">経路生成</button><button id="autoStart" class="auto-primary" type="button">▶ 自動開始</button><button id="autoPause" type="button">一時停止 / 再開</button><button id="autoStop" class="auto-danger" type="button">■ 停止</button></div><output id="autoStatus" aria-live="polite">モードを選択してください。</output><small id="duelTraceLegend">紫破線：予定経路　水色：走行動線</small></div>
+      <details class="auto-section schedule-panel"><summary><strong>試合ログ・リプレイ</strong></summary><button id="scoreHistoryOpen" type="button">得点ログ・推移</button><input id="autoReplayRange" type="range" min="0" max="0" value="0" aria-label="リプレイ位置"><div class="auto-actions"><button id="autoReplayPlay" type="button">再生</button><button id="autoReplayExit" type="button" disabled>現在へ復帰</button><button id="autoExport" type="button">ログJSON保存</button><button id="autoVideoExport" type="button">動画保存 (MP4優先)</button><button id="autoImport" type="button">ログJSON読込</button><input id="autoImportInput" type="file" accept=".json,application/json" hidden></div><pre id="autoEvents" aria-label="行動ログ"></pre></details>
+    </div>
+  </section>
+  <dialog id="autoHelp" class="auto-help help-v15">
+    <header><small>HARUROBO 2027 / V15.7</small><h2>操作説明書</h2><p>機体の設計・手動操作・自動作戦・試合分析を行うためのガイドです。</p></header>
+    <nav class="help-nav" aria-label="目次"><a href="#helpSetup">01 機体設定</a><a href="#helpManual">02 手動操作</a><a href="#helpAuto">03 自動作戦</a><a href="#helpQueue">04 行動キュー</a><a href="#helpReplay">05 記録・保存</a><a href="#helpRules">06 ルール・制約</a></nav>
+    <section id="helpSetup">
+      <h3>01　準備・機体編集</h3>
+      <h4>プロジェクトと表示</h4>
+      <p>左上の「＋」で新規プロジェクトを追加し、タブで切り替えます。「プロジェクト」メニューから名称変更・削除ができます（最後の1件は削除不可）。</p>
+      <table><thead><tr><th>表示メニュー</th><th>機能</th></tr></thead><tbody><tr><td>寸法線</td><td>フィールドの寸法線の表示切替（初期OFF）。</td></tr><tr><td>サプライの番号</td><td>赤・青それぞれの1〜15番を表示（初期OFF）。命令キューの対象確認に利用。リプレイ・動画にも反映。</td></tr><tr><td>赤機体の拡大図／青機体の拡大図</td><td>各チームを独立して追従する拡大図（両方初期ON）。表示から個別切替。両方表示時は左に上下配置。簡易自動走行では操作側のみ表示。</td></tr><tr><td>図面拡大・倍率リセット</td><td>拡大表示への切替、ズームの初期化。Inspectorは上部のボタンで開閉。</td></tr></tbody></table>
+      <p>保持円（青緑）・排出円（紫）・フロント保持円（橙）は常時表示します。「表示 → 機体の補助円（旋回半径）」は旋回半径ガイドだけを切り替えます。初期状態はOFFで、ONにするとInspectorで旋回半径を有効にした選択機体の編集時に表示します。いずれも当たり判定は変更しません。Inspectorと自動作戦の詳細は初期状態で折りたたみます。見出しは白背景・黒文字で、灰色の囲みを設けません。</p><h4>Inspectorの設定</h4>
+      <table><thead><tr><th>分類</th><th>主な項目</th></tr></thead><tbody><tr><td>機体</td><td>機体名・陣営・形状・寸法・位置・角度、最高速度、加速度、制動力、摩擦、質量。</td></tr><tr><td>機構・操作</td><td>移動基準、回転速度、取得時間・排出時間、保持円・排出円・フロント保持円の追加・削除・位置・直径。</td></tr><tr><td>競技・壁</td><td>得点設定、ファール、搭載権、壁や機体同士の衝突、反発係数。</td></tr></tbody></table>
+      <p>各見出しで詳細を開閉でき、「全開閉」は現在の分類に作用します。青緑色の調整バーまたは数値欄で値を変更できます。赤青の識別色は保持しています。</p>
+      <p>機体周囲は保持円（青緑）、排出円（紫）、フロント保持円（橙）の実線だけを基本とし、選択状態は機体名の枠で示します。旋回半径ガイドは新規機体で初期OFF。Inspectorの寸法・形状から選択機体の編集時だけ表示できます。物理判定は変わりません。</p>
+      <h4>機体設定だけの保存・読込（v15.4）</h4>
+      <p>「ファイル」→「機体設定のみ保存（赤・青）」でチームと機体を選び、機体名・寸法・形状・速度・加減速・質量・摩擦・機構時間・保持円／排出円／フロント保持円・機体の表示設定を専用JSONへ保存します。盤面位置・姿勢、得点、保持中の物体、行動キュー、ログなどは含みません。</p>
+      <p>「ファイル」→「機体設定読込」（通常の「読込」でも可）でJSONを選び、反映先の赤・青と機体を確認して適用。反映先の位置・姿勢・チーム・ID、他の機体、盤面と得点は維持されます。反映先チームに機体がない場合は新規機体をスタートゾーンへ追加します。走行・録画・再生中や反映先が物体を保持中の場合は先に終了・排出してください。保持円のIDは反映先の番号順に維持するため、キューの保持円指定は読み込み後に確認してください。</p>
+      <h4>保持円と機構時間</h4>
+      <p>対象物が保持円に完全に収まることが必要です。中心間距離＋対象半径≦保持円半径。サプライは直径65mm、フロントは295mm。直径300mmのフロント保持円では中心ずれ2.5mm以内が必要です。保持円の位置も機体外形と合わせて調整してください。</p>
+      <p>取得・排出時間は0〜30秒（初期0.2秒）で設定できます。手動・自動ともに機構動作時間を待ち、完了時に条件を確認します。リセットしても機体寸法・機構・物理設定は保持されます。</p>
+    </section>
+    <section id="helpManual">
+      <h3>02　手動操作</h3>
+      <p>編集時はドラッグで機体・サプライ・フロントを配置できます。「操作開始」で手動走行モードに切り替えます。</p>
+      <table><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody><tr><td>W / A / S / D</td><td>移動</td></tr><tr><td>Q / E</td><td>左・右回転（走行時）</td></tr><tr><td>Space</td><td>制動</td></tr><tr><td>左クリック / 右クリック</td><td>取得 / 排出（走行時）</td></tr><tr><td>H / R</td><td>取得 / 排出（編集時）</td></tr><tr><td>1〜9を同時押し</td><td>保持円・排出円番号を指定</td></tr><tr><td>Shift＋排出操作</td><td>全サプライを排出</td></tr><tr><td>F</td><td>フロント搭載・設置（走行時）</td></tr></tbody></table>
+      <p>タイマーは競技3分・セッティング1分・走行計測に切替可能。得点欄にマウスを乗せると内訳を確認できます。「リセット」は盤面・得点・タイマー・記録を初期化します。機体設定と行動キューは残ります。</p>
+    </section>
+    <section id="helpAuto">
+      <p>自律作戦では、取得後の移動可能性、搭載権、得点目標、移動時間と失敗履歴を考慮します。停滞時は安全に退避し、別の経路や目標を再検討します。指定キューでは対象を維持します。両機体の走行情報で待機理由を確認できます。</p>
+      <h3>03　自動作戦</h3>
+      <p>上部の「自動作戦」で味方機体と操作モードを選択します。自動作戦パネルはタイトルバーをドラッグして移動できます。</p>
+      <table><tbody><tr><th>指定座標への自動経路</th><td>左下原点のX・Y（mm）を入力、または盤面で指定し、「経路生成」で確認して自動開始。</td></tr><tr><th>敵操作・自動作戦</th><td>キュー未指定時は味方の行動を自動決定。味方キューを有効にすると指定命令を実行。</td></tr></tbody></table>
+      <p>最高速度・加速度・制動力・回転速度・機構時間はInspectorの設定に従います。移動しながら回転し、保持円・排出円を目標に向けます。狭い場所では安全な姿勢を優先します。紫の破線は予定経路、水色は実際の動線です。</p>
+      <p>自動運転中は手動操縦できません。簡易敵操作では敵機体を非表示にして自陣〜相手HZを表示します。両機体自動対戦ではフィールド全体と両機体を表示し、赤の実走行動線は濃い赤、青は濃い青。予定経路は両方とも非表示です。機体名・速度・角度・保持数・搭載権・進入制限を両方表示します。3秒カウントと効果音は任意。一時停止・再開・停止（Esc）で両機体を制御できます。</p>
+      <h4>敵をキーボードで操作する場合（簡易モードのみ）</h4>
+      <table><tbody><tr><th>K</th><td>敵キャンプに1個収納し、搭載権を1回追加。</td></tr><tr><th>1〜4＋F押下</th><td>指定フロントを搭載し、そのトレンチを進入禁止にする。</td></tr><tr><th>Fを離す</th><td>設置と進入解禁。</td></tr><tr><th>数字を離す</th><td>F解放後なら指定フロントにサプライ1個収納。</td></tr></tbody></table>
+      <p>数字は1つずつ押し、先にFを離します。敵行動キューを有効にして実行中はこれらの敵キー操作は無効です。</p>
+    </section>
+    <section id="helpQueue">
+      <p><strong>v15.5：</strong>各命令の「サプライとの接触」は初期値が許可。回避を選ぶと、自由なサプライを経路の障害物とし、取得対象も機体本体で押さず保持円で取得します。到達不能なら待機・再探索し、指定外の対象には変更しません。簡易敵操作では実走行がないため適用されません。</p>
+      <h3>04　味方・敵の行動スケジュール</h3>
+      <p>「自動作戦」→「敵操作・自動作戦」で各行動スケジュールを開き、「＋ 行動追加」で登録します。開始時刻は試合開始からの経過秒。0〜180秒、0.1秒単位、最大200件ずつ。開始時刻順に自動整列します。各行を開閉し編集・削除できます。</p>
+      <h4>両機体自動対戦（v15.3）</h4>
+      <p>敵行動スケジュールの「両機体自動対戦」をONにして敵機体を選びます。味方と敵の機体はInspectorでそれぞれ編集してください。両方でキューONにすれば指定命令のみを実走行で実行し、OFFならそれぞれ自動で作戦を選びます。ONで空キューの場合は待機します。</p>
+      <p>敵キューもサプライ取得、キャンプ収納、フロント移動、フロント収納とサプライ番号・把持機構・開始時刻・所要時間を指定できます。実際に移動・回転・取得・収納するため、予定時間は最低確保枠であり、未完了なら後続を遅らせます。相手の命令や予定経路を計算に使わず、実際の位置、保持・収納状態など現在の盤面だけに反応します。ユーザーは双方の設定・進捗を閲覧できます。</p>
+      <h4>簡易敵行動スケジュール（互換モード）</h4>
+      <p>両機体自動対戦OFFでは旧仕様です。「指定キューを実行」をON。キャンプ収納は終了時に1個収納、フロント移動は開始時に搭載権消費・進入禁止、終了時に設置・解禁。フロント収納は終了時に得点へ反映します。敵の走行は再現しません。</p>
+      <table><thead><tr><th>開始</th><th>行動</th><th>所要</th></tr></thead><tbody><tr><td>5秒</td><td>キャンプ収納</td><td>2秒</td></tr><tr><td>10秒</td><td>第2フロント移動</td><td>4秒</td></tr><tr><td>16秒</td><td>第2フロント収納</td><td>1秒</td></tr></tbody></table>
+      <p>例：7秒に搭載権取得、10〜14秒に第2トレンチ進入禁止、14秒に設置・解禁、17秒に収納。条件不足は失敗として記録します。空キューまたは無効時は手動の敵キー操作に戻ります。</p>
+      <h4>味方行動スケジュール</h4>
+      <p>「指定キューのみで味方を制御」をON。サプライ番号は「表示」→「サプライの番号」で確認して選びます。</p>
+      <table><thead><tr><th>行動</th><th>指定項目・実行内容</th></tr></thead><tbody><tr><td>サプライ取得</td><td>サプライ番号、把持機構。指定した円で取得。</td></tr><tr><td>キャンプ収納</td><td>サプライ番号、把持機構。必要なら取得して自陣キャンプに収納。</td></tr><tr><td>フロント移動</td><td>フロント番号。搭載権を消費して相手側HZへ移動。</td></tr><tr><td>フロント収納</td><td>フロント番号、サプライ番号、把持機構。設置済みの得点側フロントへ収納。</td></tr></tbody></table>
+      <p><strong>複数の保持円：</strong>「把持機構（保持円）」から保持円#1、#2…を選びます。位置（X/Y mm）も表示します。指定円が使用中の場合は別の円に勝手に変更しません。削除・機体変更で未登録になった場合は選び直してください。「自動選択」も利用可能です。排出は先頭の排出円を使います。</p>
+      <p><strong>時刻と遅延：</strong>実走行する味方・敵の所要時間は最低確保する予定枠です。Inspectorの速度・保持条件を守るため、予定より遅れる場合は後続も遅延します。予定終了から15秒経過しても計画できないときは失敗扱い（搭載中は安全な設置を優先）。命令外の作戦には切り替えず、進入禁止時の退出を優先します。全命令後は待機します（両機体モードでは必要に応じてヘッドゾーンから退出）。</p>
+      <p>両キューは各々の時間順に進みます。同一機体内の予定重複・180秒超過は開始前に修正してください。一時停止で両方停止します。キュー定義はプロジェクトごとに保存され、リセット後も残ります。</p>
+    </section>
+    <section id="helpReplay">
+      <h3>05　記録・再生・保存</h3>
+      <h4>得点ログと試合分析</h4>
+      <p>「ファイル」または自動作戦の「得点ログ・推移」を開くと、経過秒・赤青の累計得点・前回からの増減、階段状の得点推移グラフを確認できます。「CSV保存」で表計算ソフトへ出力できます。旧リプレイJSONからも得点推移を復元できます。リセット・プロジェクト切替でログはクリアされるため、必要な記録は先に保存してください。</p>
+      <h4>リプレイと動画</h4>
+      <p>自動作戦の「試合ログ・リプレイ」で再生、スライダーによるシーク、現在へ復帰が可能です。約30fpsの記録から座標・角度を補間し、動線は再生時刻まで順次描画します。両機体対戦のログ・動画は赤青の実走行動線とフィールド全体を再現します。古いログの補間は推定です。</p>
+      <table><thead><tr><th>機能</th><th>用途</th></tr></thead><tbody><tr><td>録画（上部）</td><td>盤面と得点・タイマーを録画。同じボタンで停止・保存。最大10分。</td></tr><tr><td>動画保存 (MP4優先)</td><td>自動作戦の記録を先頭から動画化。</td></tr><tr><td>ログJSON保存 / 読込</td><td>リプレイ・行動ログの保存と再生。</td></tr><tr><td>保存 (.json) / 保存 (.html)</td><td>全プロジェクト・機体設定・盤面・コメント・ケース・行動キューを保存。ログ・動画は別保存。</td></tr><tr><td>機体設定のみ保存 / 機体設定読込</td><td>赤・青の機体1台の設定を別のプロジェクトへ移す。盤面・得点は上書きしない。</td></tr><tr><td>読込</td><td>プロジェクトを復元、またはログ・機体設定JSONを判別して読込。全プロジェクトの読込は現一覧を置換。</td></tr><tr><td>ケース検討 / コメント / PNG保存</td><td>ファイルメニューから利用。</td></tr></tbody></table>
+      <p>動画は1280×960、60fps目標、音声なし。MP4非対応時はWebM。録画中はタブを前面に置き、実際のfpsはPC・ブラウザの負荷に依存します。Inspectorやメニューは映りません。</p>
+    </section>
+    <section id="helpRules">
+      <h3>06　ルールと制約</h3>
+      <p>キャンプ収納1回につきフロント搭載権1回。同じフロントの再搭載でも1回消費します。サプライ・保持物の衝突を考慮し、壁と保持物が衝突した場合は機体の移動を停止します。収納済みサプライはかご内に収まるよう表示サイズのみ調整し、実寸・得点・搭載権は変えません。</p>
+      <p><strong>両機体自動対戦：</strong>添付のRule 2.00に基づき、相手がフロント搭載中の当該トレンチ進入を禁止し、既に進入中なら退出を最優先（2.3.5–6）。自陣側HZにフロントが完全進入すると自陣HZを除く当該トレンチへ進入不可（2.3.7）。相手コートへの越境を制限（2.3.8）、相手の実位置を障害物として接触を回避（2.3.10・2.10.1）。</p><p>自色サプライのみ取得し、収納済みサプライは再取得不可（2.5.5–6）。キャンプは自陣ベース内で固定・搭載不可（2.6）。キャンプ収納1回につきフロント搭載権1回、同時1フロント、対応トレンチ内のみ運搬、相手側HZへの完全進入後のみ収納（2.7）。排出円・かご内に収まる位置で収納。3分またはポゼッションで停止。複数のサプライ保持はユーザー指定により許可（2.5.2–3の例外）。</p><p>簡易敵操作の設置直後解禁は従来の練習仕様として残します。実走行モードでも2D近似のため、空中の挙動・転倒、審判の判断による妨害ファール・リトライ・失格、開始前セッティング等は完全再現しません。安全余裕による待機が発生します。実機連携や最適戦略の保証はありません。</p>
+      <p><a href="https://kantouharurobo.com/static/haru/2027/KantouHaruRobocon_2027_Rule_2.00.pdf" target="_blank" rel="noopener noreferrer">公式競技ルール ↗</a>　<a href="https://kantouharurobo.com/static/haru/2027/KantouHaruRobocon_2027_Field_1.00.pdf" target="_blank" rel="noopener noreferrer">公式フィールド図面 ↗</a></p>
+      <p>自動制御を変更する場合は「ヘルプ」→「自動制御について」と、ZIP内のAUTOMATION.md・AGENTS.mdを参照してください。</p>
+    </section>
+    <form method="dialog" class="help-footer"><button class="auto-primary">閉じる</button></form>
+  </dialog>
+  <dialog id="autoCodeHelp" class="auto-help help-v15"><header><small>DEVELOPMENT / V15.7</small><h2>自動制御について</h2><p>自動制御は機能単位で分割され、アルゴリズムを書き換えやすい構成です。</p></header><section><h3>主な編集先（src/js/automation/）</h3><table><tbody><tr><th>core/duel.js</th><td>両機体の独立制御・共通クロック</td></tr><tr><th>opponent/duel-rules.js</th><td>実走行対戦時の競技制約</td></tr><tr><th>presentation/duel-ui.js</th><td>対戦設定・両チームの走行情報</td></tr><tr><th>strategy/decision.js</th><td>次の行動・優先順位</td></tr><tr><th>navigation/pathfinder.js</th><td>A*経路探索</td></tr><tr><th>navigation/world.js</th><td>障害物・進入制限</td></tr><tr><th>navigation/approach.js</th><td>取得・収納姿勢</td></tr><tr><th>control/drive.js</th><td>移動・回転・加減速</td></tr><tr><th>control/mechanism-actions.js</th><td>取得・搭載・収納</td></tr><tr><th>strategy/ally-schedule.js</th><td>味方命令キュー・目標指定</td></tr><tr><th>presentation/ally-schedule-ui.js</th><td>味方キュー編集UI</td></tr><tr><th>replay/score-history.js</th><td>得点ログ・CSV</td></tr><tr><th>opponent/schedule.js</th><td>敵行動の実行キュー</td></tr><tr><th>presentation/schedule-ui.js</th><td>キュー編集UI</td></tr></tbody></table></section><section><h3>変更方法</h3><p>ZIPを展開してVS Codeで開き、AUTOMATION.md・AGENTS.mdを参照。srcを編集し、build.bat（Python 3）を実行してdocs/index.htmlを更新します。分割ファイルはmanifest.jsonの順番で結合されます。独立したES Modulesではありません。</p></section><form method="dialog" class="help-footer"><button class="auto-primary">閉じる</button></form></dialog>
+  <dialog id="autoWelcome" class="auto-welcome"><div class="auto-petals" aria-hidden="true"></div><small>KANTO HARUROBO · FIELD SIMULATOR</small><h1>春ロボ<span>2027</span></h1><p>ブルーでスティッキーな春</p><div class="auto-actions"><button id="autoWelcomeStart" class="auto-primary" type="button">シミュレーション開始</button></div></dialog>
+
+<dialog id="scoreHistoryDialog" class="auto-help help-v15"><header><small>MATCH SCORE / V15.7</small><h2>得点ログ</h2><p>得点が変化した時刻・累計点・増減を表示します。</p></header><div id="scoreHistoryGraph"></div><div class="score-history-scroll"><table class="score-history-table"><thead><tr><th>経過秒</th><th>RED</th><th>BLUE</th><th>赤増減</th><th>青増減</th></tr></thead><tbody id="scoreHistoryRows"></tbody></table></div><p id="scoreHistoryEmpty"></p><div class="auto-actions"><button id="scoreHistoryCsv" type="button">CSV保存</button><button type="button" onclick="this.closest('dialog').close()">閉じる</button></div></dialog>
+
+<dialog id="robotProfileDialog" class="auto-help help-v15">
+  <header><small>ROBOT PROFILE / V15.7</small><h2 id="robotProfileTitle">機体設定のみ保存</h2><p id="robotProfileInfo"></p></header>
+  <section><div class="auto-grid"><label>チーム<select id="robotProfileTeam"><option value="red">赤チーム</option><option value="blue">青チーム</option></select></label><label>機体<select id="robotProfileRobot"></select></label></div><p id="robotProfilePreview"></p><p id="robotProfileError" role="alert"></p></section>
+  <form method="dialog" class="help-footer"><button type="button" id="robotProfileApply" class="auto-primary">保存</button><button value="cancel">キャンセル</button></form>
+</dialog>

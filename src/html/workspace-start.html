@@ -1,0 +1,56 @@
+  <!-- メインワークスペース -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- 左側：主画面（フィールド平面図ビューア） -->
+    <main id="mainWorkspaceArea" class="flex-1 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden min-w-0 min-h-0">
+      <div id="canvasContainer" class="cad-sheet w-full h-full max-w-[1460px] rounded-xl p-1 sm:p-2 flex flex-col relative overflow-hidden">
+        <!-- 図面拡大表示（フォーカスモード）時の独立トップバー（図面や他UIと重ならないレイアウト） -->
+        <div id="focusViewFloatingBar" class="hidden w-full shrink-0 z-30 flex flex-wrap items-center justify-between gap-2 bg-white text-slate-700 px-3 py-1.5 border-b border-gray-200 text-xs">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <div id="focusControlStatusPill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+              <span>操作中</span>
+            </div>
+            <span id="focusControlHintText" class="hidden xl:inline text-[11px] text-gray-600 truncate">
+              WASD移動 / Q・E回転 / Spaceブレーキ / Fフロント / 左クリック収納 / 右クリック放出
+            </span>
+            <div class="inline-flex items-center gap-2 px-2 py-0.5 rounded bg-gray-50 border border-gray-200 font-mono text-[11px] shrink-0">
+              <span class="text-red-700 font-bold">RED <span id="focusRedScore">0</span>pt</span>
+              <span class="text-gray-500">|</span>
+              <span class="text-blue-700 font-bold">BLUE <span id="focusBlueScore">0</span>pt</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button id="focusToggleControlBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors">
+              <span id="focusControlModeIcon">▶</span>
+              <span id="focusToggleControlText">操作開始</span>
+            </button>
+            <span id="focusViewTimerMirror" class="font-mono font-bold text-emerald-700 px-1.5 cursor-pointer hover:text-emerald-800" title="クリックでタイマー開始（ロボット操作開始も自動実行）">03:00</span>
+            <button id="focusTimerToggleBtn" type="button" class="px-2 py-1 rounded bg-gray-50 hover:bg-gray-100 border border-gray-300 text-[11px] font-bold" title="タイマー再生/一時停止">▶/❚❚</button>
+            <button id="focusVideoRecordBtn" type="button" class="video-record-btn" title="録画開始・停止して動画保存"><span class="video-dot" aria-hidden="true"></span><span class="video-label">録画</span></button>
+            <button id="focusRetryBtn" type="button" class="px-2 py-1 rounded bg-gray-50 hover:bg-rose-50 border border-gray-300 text-gray-700 text-[11px] font-bold">リトライ</button>
+            <button id="focusResetBtn" type="button" title="機体設定を保持して盤面をリセット" class="px-2 py-1 rounded bg-gray-50 hover:bg-gray-100 border border-gray-300 text-gray-700 text-[11px] font-bold">リセット</button>
+            <button id="exitFocusViewBtn" type="button" class="px-2.5 py-1 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-bold">通常表示に戻す (Esc)</button>
+          </div>
+        </div>
+
+        <!-- 通常表示で操作モード時のスリムステータスバー（図面に被らない独立領域） -->
+        <div id="controlOverlayBanner" class="hidden w-full shrink-0 px-3 py-1 rounded-md mb-1 bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-white animate-ping shrink-0"></span>
+          <span class="truncate">ロボット操作モード中（慣性物理ON）— WASD移動 / Q・E回転 / Spaceブレーキ / Fフロント / 左クリック収納 / 右クリック放出</span>
+        </div>
+
+        <!-- SVG図面表示領域（トップバーと完全に分離） -->
+        <div id="svgViewportWrap" class="flex-1 min-h-0 w-full flex items-center justify-center relative overflow-hidden">
+          <!-- ポゼッション勝利バナー -->
+          <div id="possessionBanner" class="hidden absolute top-2 left-1/2 -translate-x-1/2 z-20 px-5 py-2 rounded-xl bg-amber-400 text-gray-950 text-xs sm:text-sm font-extrabold shadow-xl border-2 border-gray-900 flex items-center gap-3">
+            <span class="text-base">🏆</span>
+            <span id="possessionBannerText">ポゼッション達成！勝利確定</span>
+            <button id="dismissPossessionBannerBtn" type="button" class="px-2 py-0.5 rounded bg-gray-900 text-white text-[10px] hover:bg-gray-700">閉じる</button>
+          </div>
+
+          <!-- 壁衝突警告バナー（下部右寄せでトーストと重ならない） -->
+          <div id="wallImpactAlert" class="hidden absolute bottom-2 right-3 z-20 px-3.5 py-1.5 rounded-full bg-rose-600/95 text-white text-[11px] font-bold shadow-lg pointer-events-none">
+            ⚠ 木枠への強い衝撃を検出（木枠は強く固定されていないため破損注意）
+          </div>
+

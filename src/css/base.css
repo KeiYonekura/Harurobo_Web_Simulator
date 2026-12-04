@@ -1,0 +1,92 @@
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .cad-sheet {
+      background-color: #ffffff;
+      border: none;
+      box-shadow: none;
+      transition: background-color 0.2s ease;
+    }
+    .cad-sheet.control-active {
+      border: none;
+      box-shadow: none;
+    }
+    .project-tabs-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+    .project-tabs-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .project-tabs-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 2px;
+    }
+    svg text {
+      user-select: none;
+    }
+    .dim-layer {
+      transition: opacity 0.2s ease-in-out;
+    }
+    .draggable-obj {
+      cursor: grab;
+      touch-action: none;
+    }
+    .control-mode-svg .draggable-obj {
+      cursor: crosshair;
+    }
+    .draggable-obj:hover {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+    }
+    .draggable-obj.dragging {
+      cursor: grabbing;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    .robot-selected-ring {
+      animation: pulseRing 1.8s infinite ease-in-out;
+    }
+    @keyframes pulseRing {
+      0%, 100% { stroke-opacity: 0.9; }
+      50% { stroke-opacity: 0.35; }
+    }
+    .inspector-scroll::-webkit-scrollbar,
+    .comment-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .inspector-scroll::-webkit-scrollbar-track {
+      background: #1f2937;
+    }
+    .inspector-scroll::-webkit-scrollbar-thumb {
+      background: #4b5563;
+      border-radius: 3px;
+    }
+    .comment-scroll::-webkit-scrollbar-track {
+      background: #f3f4f6;
+    }
+    .comment-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    kbd {
+      font-family: 'Inter', monospace;
+    }
+    .wall-hit-flash {
+      transition: fill 0.12s ease, stroke 0.12s ease;
+    }
+    .scenario-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scenario-scroll::-webkit-scrollbar-track {
+      background: #f3f4f6;
+    }
+    .scenario-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
